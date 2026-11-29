@@ -8,7 +8,6 @@ import useContactForm from '../hooks/useContactForm';
 import PhoneCountryInput from '../components/PhoneCountryInput';
 import { findCountryByCode } from '../data/countryDialCodes';
 import { whatsAppHref } from '../utils/whatsapp';
-import partnerImage from '../images/partner-pousadas-de-portugal.webp';
 import './PousadasForm.css';
 
 const INITIAL_DATA = {
@@ -158,14 +157,6 @@ function PousadasForm() {
             <h2>{t('healthTourism.form.title')}</h2>
             <p>{t('healthTourism.form.subtitle')}</p>
             <p className="pousadas-story">{t('healthTourism.form.story')}</p>
-
-            <figure className="pousadas-aside-media">
-              <img
-                src={partnerImage}
-                alt={t('healthTourism.form.imageAlt')}
-                loading="lazy"
-              />
-            </figure>
 
             <p className="pousadas-places-label">{t('healthTourism.form.placesLabel')}</p>
             <ul className="pousadas-places">

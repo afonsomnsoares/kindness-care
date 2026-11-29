@@ -101,8 +101,8 @@ function CookieConsent() {
       <div className="cookie-banner-content">
         <p id="cookie-consent-text">
           {isEnglish
-            ? 'We use essential cookies and, only if you accept, analytics cookies (Google Analytics) to improve the site. Read the '
-            : 'Utilizamos cookies essenciais e, apenas se aceitar, cookies de analytics (Google Analytics) para melhorar o site. Consulte a '}
+            ? 'This site uses essential cookies for its operation and, only with your consent, analytics cookies to understand how the site is used and improve your experience. Read the '
+            : 'Este site utiliza cookies essenciais ao seu funcionamento e, somente com o seu consentimento, cookies analíticos para compreender a utilização do site e melhorar a sua experiência. Consulte a '}
           <Link to={isEnglish ? '/en/privacy' : '/privacidade'}>
             {isEnglish ? 'privacy policy' : 'política de privacidade'}
           </Link>

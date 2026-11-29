@@ -33,20 +33,6 @@
   margin-top: 1rem !important;
 }
 
-.pousadas-aside-media {
-  margin: 1.5rem 0 0;
-  padding: 0;
-}
-
-.pousadas-aside-media img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 160px;
-  object-fit: contain;
-  object-position: left center;
-}
-
 .pousadas-places-label {
   margin: 1.5rem 0 0.65rem !important;
   font-weight: 600;

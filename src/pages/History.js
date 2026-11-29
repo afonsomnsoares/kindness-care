@@ -5,8 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { useLocalizedPath } from '../i18n/useLocalizedPath';
 import { MetaTags } from '../components/MetaTags';
 import PageHero from '../components/PageHero';
-import founderArmandoManuel from '../images/founder-armando-manuel.webp';
-import founderClaudiaOliveira from '../images/founder-claudia-oliveira.webp';
+import founderArmandoManuel from '../images/founder-armando-augusto.webp';
+import founderClaudiaOliveira from '../images/founder-claudia-augusto.webp';
 import './History.css';
 
 const commitmentIcons = [Stethoscope, Heart, Users];

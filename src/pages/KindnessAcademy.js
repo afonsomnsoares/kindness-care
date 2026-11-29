@@ -1,6 +1,6 @@
 import React from 'react';
 import PillarPage from './PillarPage';
-import pillarImage from '../images/page-academy.webp';
+import pillarImage from '../images/kindness-academy.webp';
 
 function KindnessAcademy() {
   return (

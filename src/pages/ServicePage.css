@@ -6,6 +6,10 @@
   aspect-ratio: 4 / 5;
 }
 
+.service-page .page-prose {
+  text-align: justify;
+}
+
 .service-lead {
   font-size: 1.12rem;
   line-height: 1.75;

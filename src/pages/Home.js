@@ -5,18 +5,17 @@ import { useLocalizedPath } from '../i18n/useLocalizedPath';
 import { MetaTags } from '../components/MetaTags';
 import { getOrganizationSchema, getWebsiteSchema } from '../seo/organization';
 import './Home.css';
-import heroImage from '../images/hero.webp';
-import sobreNos1 from '../images/about-primary.webp';
-import sobreNos2 from '../images/about-secondary.webp';
-import parceiro1 from '../images/partner-pousadas-de-portugal.webp';
+import heroImage from '../images/home-hero.webp';
+import sobreNos1 from '../images/about-us-primary.webp';
+import sobreNos2 from '../images/about-us-secondary.webp';
 import parceiro2 from '../images/partner-universidade-do-minho.webp';
 import parceiro3 from '../images/partner-snqtb-saude.webp';
 import parceiro4 from '../images/partner-iasfa.webp';
 import parceiro5 from '../images/partner-acfab.webp';
-import pillarCare from '../images/page-care.webp';
-import pillarLongevity from '../images/page-longevity.webp';
-import pillarAcademy from '../images/page-academy.webp';
-import pillarExperiences from '../images/page-experiences.webp';
+import pillarCare from '../images/kindness-care.webp';
+import pillarLongevity from '../images/kindness-longevity.webp';
+import pillarAcademy from '../images/kindness-academy.webp';
+import pillarExperiences from '../images/kindness-experiences.webp';
 
 function Home() {
   const { t, i18n } = useTranslation();
@@ -69,11 +68,10 @@ function Home() {
   };
 
   const parceiros = [
-    { id: 1, nome: t('home.partners.names.0'), imagem: parceiro1 },
-    { id: 2, nome: t('home.partners.names.1'), imagem: parceiro2 },
-    { id: 3, nome: t('home.partners.names.2'), imagem: parceiro3 },
-    { id: 4, nome: t('home.partners.names.3'), imagem: parceiro4 },
-    { id: 5, nome: t('home.partners.names.4'), imagem: parceiro5 },
+    { id: 1, nome: t('home.partners.names.1'), imagem: parceiro2 },
+    { id: 2, nome: t('home.partners.names.2'), imagem: parceiro3 },
+    { id: 3, nome: t('home.partners.names.3'), imagem: parceiro4 },
+    { id: 4, nome: t('home.partners.names.4'), imagem: parceiro5 },
   ];
 
   const aboutParagraphs = t('home.about.paragraphs', { returnObjects: true });

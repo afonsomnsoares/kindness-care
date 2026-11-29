@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import './NavigationBar.css';
 import { FaChevronDown, FaBars, FaTimes } from 'react-icons/fa';
-import logo from '../images/logo.webp';
+import logo from '../images/kindness-care-logo.webp';
 import flagPT from '../images/flag-pt.webp';
 import flagUK from '../images/flag-en.webp';
 import routes from '../i18n/routes';
