@@ -91,13 +91,13 @@ function History() {
                   const photo = person.photoKey ? founderPhotos[person.photoKey] : null;
                   return (
                     <article key={`${person.role}-${person.name}`} className="founder-slot">
-                      <div className={`founder-photo${photo ? ' has-image' : ''}${person.photoKey ? ` founder-photo-${person.photoKey}` : ''}`}>
+                      <div className={`founder-photo${photo ? ' has-image' : ''}`}>
                         {photo ? (
                           <img
                             src={photo}
                             alt={person.name}
                             width="220"
-                            height="220"
+                            height="293"
                             loading="lazy"
                           />
                         ) : (

@@ -6,10 +6,18 @@ function useAntiSpam() {
   const [honeypot, setHoneypot] = useState('');
   const mountedAt = useRef(Date.now());
 
-  const isBot = () =>
-    honeypot.trim() !== '' || Date.now() - mountedAt.current < MIN_FILL_TIME_MS;
+  const isHoneypotTriggered = () => honeypot.trim() !== '';
+  const isTooFast = () => Date.now() - mountedAt.current < MIN_FILL_TIME_MS;
+  const isBot = () => isHoneypotTriggered() || isTooFast();
 
-  return { honeypot, setHoneypot, isBot, startedAt: mountedAt.current };
+  return {
+    honeypot,
+    setHoneypot,
+    isBot,
+    isHoneypotTriggered,
+    isTooFast,
+    startedAt: mountedAt.current,
+  };
 }
 
 export default useAntiSpam;

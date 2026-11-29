@@ -17,7 +17,6 @@
     "medicalAssistance": "Assistência Médica",
     "caregiverSupport": "Apoio ao Cuidador e Família",
     "postpartumSupport": "Apoio Pós Parto",
-    "healthTourism": "Turismo de Saúde e Bem-Estar",
     "pousadasPortugal": "Pousadas de Portugal",
     "testimonials": "Testemunhos",
     "skip": "Saltar para o conteúdo",
@@ -32,9 +31,10 @@
     "overview": "Visão geral",
     "servicesCare": "Serviços de cuidado"
   },
+  "forms": {
+    "tooFastToast": "Aguarde um momento e tente novamente."
+  },
   "servicePage": {
-    "forWhomEyebrow": "Para quem",
-    "forWhomTitle": "Este serviço é para si se…",
     "subNavLabel": "Serviços Kindness Care",
     "cta": {
       "title": "Quer falar sobre este serviço?",
@@ -57,7 +57,6 @@
     "medical": "Assistência Médica",
     "caregiver": "Apoio ao Cuidador",
     "postpartum": "Apoio Pós Parto",
-    "healthTourism": "Turismo de Saúde",
     "contacts": "Contactos",
     "contactTitle": "Contactos",
     "phone1": "+351 968 844 420",
@@ -150,19 +149,6 @@
             "Apoio na recuperação pós-parto",
             "Orientação em amamentação",
             "Auxílio nas rotinas do bebé"
-          ],
-          "button": "Saber mais"
-        },
-        {
-          "title": "Turismo de Saúde e Bem-Estar",
-          "description": "Cuidados personalizados aos hóspedes das Pousadas de Viana do Castelo, Porto e Santa Maria do Bouro.",
-          "features": [
-            "Apoio no autocuidado",
-            "Reabilitação (motora e respiratória)",
-            "Tratamento de feridas",
-            "Administração de injetáveis",
-            "Apoio na toma de medicação",
-            "Apoio a famílias com membros com necessidades especiais"
           ],
           "button": "Saber mais"
         }
@@ -270,13 +256,13 @@
       "photoPlaceholder": "Fotografia em breve",
       "people": [
         {
-          "name": "Armando Manuel",
+          "name": "Armando Augusto",
           "role": "Co-fundador",
           "bio": "",
           "photoKey": "armandoManuel"
         },
         {
-          "name": "Cláudia Oliveira",
+          "name": "Cláudia Augusto",
           "role": "Co-fundadora",
           "bio": "",
           "photoKey": "claudiaOliveira"
@@ -404,15 +390,6 @@
       "description": "Prestamos serviço de apoio domiciliário a pessoas que necessitem de ajuda para a companhia e estimulação cognitiva, acompanhamento a consultas, entre outros. O nosso objetivo é contribuir para que a pessoa continue a ter condições para permanecer em sua casa, junto da sua família, com dignidade.",
       "alt": "Apoio Domiciliário - Cuidados em casa"
     },
-    "forWhom": "Para pessoas idosas ou com perda de autonomia que querem permanecer em casa com segurança, higiene, companhia e apoio nas rotinas diárias.",
-    "process": {
-      "title": "O percurso deste serviço",
-      "steps": [
-        "Contacto inicial para perceber necessidades e disponibilidade",
-        "Avaliação no domicílio e definição do plano de apoio",
-        "Acompanhamento contínuo com a família e ajuste do cuidado"
-      ]
-    },
     "seoTitle": "Apoio Domiciliário em Braga, Porto e Viana",
     "seoDescription": "Serviço de apoio domiciliário profissional: companhia, higiene, estimulação cognitiva e acompanhamento a consultas. Linha telefónica 24 horas."
   },
@@ -425,15 +402,6 @@
       "title": "Enfermagem e Reabilitação",
       "description": "Uma equipa de profissionais competentes assegura cuidados de enfermagem e de enfermagem de reabilitação (reabilitação motora, respiratória entre outras) no domicílio.",
       "alt": "Enfermagem e Reabilitação domiciliária"
-    },
-    "forWhom": "Para quem precisa de cuidados de enfermagem, reabilitação motora ou respiratória, gestão de medicação ou recuperação funcional sem sair de casa.",
-    "process": {
-      "title": "O percurso deste serviço",
-      "steps": [
-        "Triagem clínica e definição de objetivos de recuperação",
-        "Plano individual de enfermagem e/ou reabilitação",
-        "Reavaliações regulares e articulação com a família"
-      ]
     },
     "seoTitle": "Enfermagem e Reabilitação ao Domicílio",
     "seoDescription": "Cuidados de enfermagem e reabilitação motora e respiratória no conforto do lar, em Braga, Porto e Viana do Castelo. Linha telefónica 24 horas."
@@ -448,15 +416,6 @@
       "description": "Um médico de medicina interna assegura uma consulta médica no conforto do seu lar, evitando recurso a deslocação às Instituições de Saúde.",
       "alt": "Assistência Médica domiciliária"
     },
-    "forWhom": "Para pessoas com mobilidade reduzida, doenças crónicas ou necessidade de consulta médica domiciliária sem deslocação a uma instituição de saúde.",
-    "process": {
-      "title": "O percurso deste serviço",
-      "steps": [
-        "Pedido de consulta e recolha de informação clínica relevante",
-        "Consulta domiciliária com médico de medicina interna",
-        "Plano terapêutico e articulação com outros cuidados, se necessário"
-      ]
-    },
     "seoTitle": "Assistência Médica Domiciliária",
     "seoDescription": "Consultas de medicina interna ao domicílio em Braga, Porto e Viana do Castelo. Evite deslocações e receba acompanhamento clínico em casa."
   },
@@ -469,15 +428,6 @@
       "title": "Apoio ao Cuidador e Família",
       "description": "Capacitamos o cuidador para que se sinta preparado para cuidar do seu familiar e com suporte para as suas dúvidas e necessidades.",
       "alt": "Apoio ao cuidador e família"
-    },
-    "forWhom": "Para familiares e cuidadores que precisam de orientação, escuta e capacitação para cuidar de forma sustentável e com mais confiança.",
-    "process": {
-      "title": "O percurso deste serviço",
-      "steps": [
-        "Conversa inicial sobre o contexto familiar e as dificuldades sentidas",
-        "Orientação prática e suporte emocional ao cuidador",
-        "Acompanhamento para reforçar autonomia e equilíbrio familiar"
-      ]
     },
     "seoTitle": "Apoio ao Cuidador e Família",
     "seoDescription": "Orientação e suporte para cuidadores familiares: formação prática, escuta e acompanhamento para cuidar com mais segurança e equilíbrio."
@@ -492,56 +442,8 @@
       "description": "Apoio à mãe e recém-nascido no período pós-parto, contribuindo para o equilíbrio familiar numa altura de transição desafiante para toda a família.",
       "alt": "Apoio no pós-parto para mãe e recém-nascido"
     },
-    "forWhom": "Para mães e famílias no período pós-parto que precisam de apoio na recuperação, amamentação e rotinas do bebé, em casa.",
-    "process": {
-      "title": "O percurso deste serviço",
-      "steps": [
-        "Contacto para perceber a fase pós-parto e as necessidades da família",
-        "Apoio personalizado à mãe e ao recém-nascido no lar",
-        "Orientação contínua nas rotinas, recuperação e bem-estar emocional"
-      ]
-    },
     "seoTitle": "Apoio Pós-Parto ao Domicílio",
     "seoDescription": "Cuidados especializados para mãe e recém-nascido no pós-parto, no conforto de casa, em Braga, Porto e Viana do Castelo."
-  },
-  "healthTourismService": {
-    "hero": {
-      "title": "Turismo de Saúde e Bem-Estar",
-      "subtitle": "Cuidados de saúde especializados em ambientes únicos de Portugal"
-    },
-    "content": {
-      "title": "Turismo de Saúde e Bem-Estar",
-      "description": "A Kindness & Care, em parceria com as Pousadas de Portugal, disponibiliza serviços personalizados de cuidados pessoais e de saúde durante a estadia nas Pousadas de Viana do Castelo, Porto e Santa Maria do Bouro — experiências seguras e humanas, onde o conforto do corpo e da alma se encontram.",
-      "intro": "Entre os serviços prestados contam-se:",
-      "features": [
-        "Apoio no Autocuidado (Cuidados de Higiene, Alimentação, etc.)",
-        "Reabilitação (Motora e Respiratória)",
-        "Tratamento de feridas",
-        "Administração de Injetáveis",
-        "Apoio na toma da medicação",
-        "Descanso do cuidador",
-        "Apoio à Família (Pós-Parto, Famílias com crianças e/ou idosos com necessidades especiais)",
-        "Acompanhamento (Incluindo passeios) e estimulação cognitiva de pessoas idosas",
-        "Consulta Médica"
-      ],
-      "alt": "Turismo de saúde e bem-estar nas Pousadas de Portugal"
-    },
-    "forWhom": "Para hóspedes das Pousadas de Portugal e famílias que precisam de cuidados de saúde ou apoio pessoal durante a estadia, com segurança e discrição.",
-    "process": {
-      "title": "O percurso deste serviço",
-      "steps": [
-        "Pedido via formulário antes ou durante a estadia",
-        "Confirmação das necessidades e encaixe com a Pousada",
-        "Prestação dos cuidados no local, com acompanhamento personalizado"
-      ]
-    },
-    "cta": {
-      "title": "Como aceder aos nossos serviços?",
-      "text": "Preencha o formulário e entraremos em contacto para explicar como funcionam os nossos serviços de forma a ir ao encontro das suas necessidades.",
-      "button": "Preencher Formulário"
-    },
-    "seoTitle": "Turismo de Saúde e Bem-Estar | Pousadas",
-    "seoDescription": "Cuidados de saúde personalizados durante a sua estadia nas Pousadas de Portugal em Viana do Castelo, Porto e Santa Maria do Bouro."
   },
   "contacts": {
     "hero": {
@@ -756,7 +658,7 @@
       {
         "heading": "10A. Formulários de contacto",
         "paragraphs": [
-          "Os formulários do website (Contactos e Pousadas) são processados no nosso alojamento (Vercel) e enviados por email através do Resend para geral@kindnesscare.pt, com uma confirmação automática para o endereço que indicar.",
+          "Os formulários do website (Contactos e Pousadas) são enviados através do Web3Forms para geral@kindnesscare.pt, para podermos responder ao seu pedido. O Web3Forms processa o envio em nosso nome, como prestador de entrega de formulários.",
           "Os dados do formulário são tratados para responder ao seu pedido e só são conservados o tempo necessário a esse fim, salvo obrigação legal em contrário."
         ]
       },

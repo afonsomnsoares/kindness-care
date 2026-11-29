@@ -3,20 +3,17 @@ import { useTranslation } from 'react-i18next';
 import { useToast } from '../components/Toast';
 import useAntiSpam from './useAntiSpam';
 
-const FORMSUBMIT_URL =
-  process.env.REACT_APP_API_URL || '/api/send-email';
+const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 
 /**
- * Lógica partilhada pelos formulários de Contacts.js e PousadasForm.js:
- * estado dos campos, anti-spam (honeypot + time-trap) e envio para
- * `/api/send-email` (Resend via Vercel serverless).
+ * Shared form state + anti-spam for Contacts.js and PousadasForm.js.
+ * Submits to Web3Forms (https://api.web3forms.com/submit).
  *
  * @param {object} params
- * @param {object} params.initialData - valores iniciais/de reset do formulário.
- * @param {(formData: object) => object} params.buildPayload - constrói o
- *   corpo a enviar ao backend a partir do formData atual.
- * @param {string} params.successKey - chave i18n do toast de sucesso.
- * @param {string} params.errorKey - chave i18n do toast de erro.
+ * @param {object} params.initialData
+ * @param {(formData: object) => object} params.buildPayload
+ * @param {string} params.successKey
+ * @param {string} params.errorKey
  */
 function useContactForm({ initialData, buildPayload, successKey, errorKey }) {
   const { t, i18n } = useTranslation();
@@ -25,7 +22,12 @@ function useContactForm({ initialData, buildPayload, successKey, errorKey }) {
 
   const [formData, setFormData] = useState(initialData);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { honeypot, setHoneypot, isBot, startedAt } = useAntiSpam();
+  const {
+    honeypot,
+    setHoneypot,
+    isHoneypotTriggered,
+    isTooFast,
+  } = useAntiSpam();
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -38,28 +40,53 @@ function useContactForm({ initialData, buildPayload, successKey, errorKey }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (isBot()) {
-      // Finge sucesso para o bot sem gastar quota do backend nem
-      // revelar que foi apanhado pelo anti-spam.
+    // Bots that fill the hidden honeypot: pretend success, do not send.
+    if (isHoneypotTriggered()) {
       addToast(t(successKey), 'success');
       setFormData(initialDataRef.current);
+      setHoneypot('');
+      return;
+    }
+
+    // Humans who click too quickly: ask them to wait (do not fake success).
+    if (isTooFast()) {
+      addToast(t('forms.tooFastToast'), 'error');
+      return;
+    }
+
+    const accessKey = process.env.REACT_APP_WEB3FORMS_ACCESS_KEY || '';
+    if (!accessKey) {
+      console.error('REACT_APP_WEB3FORMS_ACCESS_KEY is not configured.');
+      addToast(t(errorKey), 'error');
       return;
     }
 
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(FORMSUBMIT_URL, {
+      const payload = buildPayload(formData);
+      const isPousadas = payload._type === 'pousadas';
+      const subject = isPousadas
+        ? `Pedido Pousadas de Portugal - ${payload.nome || ''}`.trim()
+        : `Novo Contacto Website - ${payload.nome || ''}${
+            payload.assunto ? ` (${payload.assunto})` : ''
+          }`.trim();
+
+      const response = await fetch(WEB3FORMS_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          ...buildPayload(formData),
+          access_key: accessKey,
+          subject,
+          from_name: 'Kindness & Care',
+          replyto: payload.email,
+          email: payload.email,
+          botcheck: false,
           lang: i18n.language?.startsWith('en') ? 'en' : 'pt',
-          website: honeypot,
-          startedAt,
+          ...payload,
         }),
       });
 
@@ -68,6 +95,7 @@ function useContactForm({ initialData, buildPayload, successKey, errorKey }) {
       if (result.success) {
         addToast(t(successKey), 'success');
         setFormData(initialDataRef.current);
+        setHoneypot('');
       } else {
         throw new Error(result.message || 'Erro no envio');
       }

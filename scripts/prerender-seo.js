@@ -39,7 +39,6 @@ const SERVICE_AREA = {
   medical: HOME_CITIES,
   caregiver: HOME_CITIES,
   postpartum: HOME_CITIES,
-  healthTourism: STAY_CITIES,
   pousadas: STAY_CITIES,
 };
 

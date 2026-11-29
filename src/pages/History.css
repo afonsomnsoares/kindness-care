@@ -51,7 +51,7 @@
 }
 
 .founder-photo {
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 4;
   max-width: 220px;
   width: 100%;
   margin: 0 auto;
@@ -78,11 +78,6 @@
   object-fit: cover;
   object-position: center top;
   display: block;
-}
-
-/* Armando’s portrait is tighter; shift down so neck/shoulders match Cláudia’s framing */
-.founder-photo-armandoManuel img {
-  object-position: center 12%;
 }
 
 @media (max-width: 900px) {

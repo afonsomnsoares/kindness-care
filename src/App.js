@@ -23,7 +23,6 @@ const MedicalAssistance = lazy(() => import('./pages/MedicalAssistance'));
 const CaregiverSupport = lazy(() => import('./pages/CaregiverSupport'));
 const PostpartumSupport = lazy(() => import('./pages/PostpartumSupport'));
 const Contacts = lazy(() => import('./pages/Contacts'));
-const HealthTourism = lazy(() => import('./pages/HealthTourism'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Testimonials = lazy(() => import('./pages/Testimonials'));
@@ -179,8 +178,8 @@ function App() {
                 <Route path="/en/postpartum-support" element={<PostpartumSupport />} />
                 <Route path="/contactos" element={<Contacts />} />
                 <Route path="/en/contacts" element={<Contacts />} />
-                <Route path="/turismo-saude-bem-estar" element={<HealthTourism />} />
-                <Route path="/en/health-tourism" element={<HealthTourism />} />
+                <Route path="/turismo-saude-bem-estar" element={<Navigate to="/pousadas-portugal" replace />} />
+                <Route path="/en/health-tourism" element={<Navigate to="/en/pousadas-portugal" replace />} />
                 <Route path="/privacidade" element={<Privacy />} />
                 <Route path="/termos" element={<Terms />} />
                 <Route path="/en/privacy" element={<Privacy />} />

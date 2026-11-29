@@ -108,14 +108,6 @@
       "priority": "0.8"
     },
     {
-      "key": "healthTourism",
-      "i18nKey": "healthTourismService",
-      "pt": "/turismo-saude-bem-estar",
-      "en": "/en/health-tourism",
-      "changefreq": "monthly",
-      "priority": "0.9"
-    },
-    {
       "key": "pousadas",
       "i18nKey": "healthTourism",
       "pt": "/pousadas-portugal",

@@ -2,13 +2,13 @@
 
 Website for **Kindness & Care** — home care, longevity, training and support during stays in Braga, Porto and Viana do Castelo. Portuguese and English. University of Minho spin-off.
 
-Stack: React (Create React App) + Resend via Vercel serverless (`api/send-email.js`).
+Stack: React (Create React App) + Web3Forms for contact emails.
 
 ---
 
 ## How contact works
 
-There are **two forms**, with different jobs. Both send email through the same endpoint (`POST /api/send-email`).
+There are **two forms**, with different jobs. Both send email through Web3Forms (`POST https://api.web3forms.com/submit`).
 
 ### 1. Contactos (`/contactos` · `/en/contacts`)
 
@@ -28,9 +28,7 @@ Also reachable from the home CTA, footer, and service pages (sometimes with `?as
 
 Collects: name, phone (with country code), email, which pousada, check-in / check-out, and a free-text description of the service. Call/WhatsApp remain available as a fallback.
 
-Tourism overview page (`Turismo de Saúde`) explains the offer and links here to request the service.
-
-### Shared backend
+### Shared delivery
 
 | `_type` | Page | Email subject style |
 |---------|------|---------------------|
@@ -44,18 +42,16 @@ Anti-spam: honeypot + minimum time before submit. Privacy consent required.
 ## Local development
 
 ```bash
-cp .env.example .env   # then fill RESEND_API_KEY (for vercel / reference)
+cp .env.example .env   # then fill REACT_APP_WEB3FORMS_ACCESS_KEY
 npm install
-npm start              # React on :3000
+npm start              # React on :3000 — forms work with Web3Forms from localhost
 ```
-
-To test forms end-to-end locally (API + frontend), use `vercel dev` with the Resend env vars set.
 
 ### Useful scripts
 
 | Command | Purpose |
 |---------|---------|
-| `npm start` | Frontend only |
+| `npm start` | Frontend |
 | `npm test` | Jest tests |
 | `npm run build` | Production build + SEO prerender |
 | `npm run convert-images` | Image conversion helper |
@@ -68,18 +64,17 @@ Copy `.env.example` → `.env`. Never commit `.env`. On Vercel, set the same key
 
 | Variable | Required | Notes |
 |----------|----------|--------|
-| `RESEND_API_KEY` | Yes | From [resend.com](https://resend.com) → API Keys |
-| `RESEND_FROM_EMAIL` | Yes (prod) | After domain verify: `Kindness & Care <geral@kindnesscare.pt>`. Until then: `Kindness & Care <onboarding@resend.dev>` |
-| `ADMIN_EMAIL` | No | Defaults to `geral@kindnesscare.pt` |
-| `CORS_ORIGIN` | Yes (prod) | e.g. `https://www.kindnesscare.pt` |
+| `REACT_APP_WEB3FORMS_ACCESS_KEY` | Yes | From [web3forms.com](https://web3forms.com) after verifying `geral@kindnesscare.pt`. Public by design. |
+| `CORS_ORIGIN` | No (forms) | e.g. `https://www.kindnesscare.pt` |
+| `REACT_APP_GA_MEASUREMENT_ID` | No | Google Analytics 4 |
 
 ---
 
 ## Deploy (Vercel)
 
-1. Import the repo in Vercel (uses `vercel.json`: build → `build/`, API in `api/`).
-2. Set env vars: `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `ADMIN_EMAIL`, `CORS_ORIGIN`.
-3. Deploy. Forms post to `/api/send-email` on the same domain.
+1. Import the repo in Vercel (uses `vercel.json`: build → `build/`).
+2. Set `REACT_APP_WEB3FORMS_ACCESS_KEY` (and GA if used).
+3. Redeploy so Create React App bakes the key into the build.
 
 Validate after deploy: `/`, `/contactos`, `/en`, `/pousadas-portugal`, `/og-image.jpg`.
 
@@ -93,10 +88,8 @@ src/components/     Shared UI (nav, footer, forms helpers, SEO…)
 src/hooks/          useContactForm, useAntiSpam
 src/i18n/           PT/EN copy and routes
 src/images/         Photos and partner logos
-api/send-email.js   Vercel serverless form handler
-api/lib/sendFormEmail.js Shared validation + Resend send
 scripts/            prerender-seo, convert-images
 public/             Static assets copied into build
 ```
 
-Forms: `useContactForm` → `POST /api/send-email` → Resend → `ADMIN_EMAIL`, plus auto-reply to the visitor.
+Forms: `useContactForm` → Web3Forms → inbox verified when creating the access key.

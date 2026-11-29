@@ -6,14 +6,20 @@ import { MetaTags } from '../components/MetaTags';
 import PageHero from '../components/PageHero';
 import './ServicePage.css';
 
+const centeredLeadServices = [
+  'homeCare',
+  'medicalAssistance',
+  'nursingRehabilitation',
+  'caregiverSupport',
+  'postpartumSupport',
+];
+
 function ServicePage({ i18nKey, image, contactSubject, pathKey }) {
   const { t } = useTranslation();
   const pagePath = useLocalizedPath(pathKey);
   const contactsPath = useLocalizedPath('contacts');
   const carePath = useLocalizedPath('care');
-
-  const steps = t(`${i18nKey}.process.steps`, { returnObjects: true });
-  const stepList = Array.isArray(steps) ? steps : [];
+  const hasCenteredLead = centeredLeadServices.includes(i18nKey);
 
   const schema = {
     '@context': 'https://schema.org',
@@ -34,7 +40,7 @@ function ServicePage({ i18nKey, image, contactSubject, pathKey }) {
   };
 
   return (
-    <div className="service-page">
+    <div className={`service-page${hasCenteredLead ? ' service-page-centered-lead' : ''}`}>
       <MetaTags
         title={t(`${i18nKey}.seoTitle`)}
         description={t(`${i18nKey}.seoDescription`)}
@@ -57,36 +63,6 @@ function ServicePage({ i18nKey, image, contactSubject, pathKey }) {
           </div>
         </div>
       </section>
-
-      <section className="page-section page-section-muted" aria-labelledby="service-for-whom">
-        <div className="page-shell page-shell-narrow">
-          <p className="service-eyebrow">{t('servicePage.forWhomEyebrow')}</p>
-          <h2 id="service-for-whom" className="page-block-title">
-            {t('servicePage.forWhomTitle')}
-          </h2>
-          <p className="service-for-whom">{t(`${i18nKey}.forWhom`)}</p>
-        </div>
-      </section>
-
-      {stepList.length > 0 && (
-        <section className="page-section" aria-labelledby="service-process">
-          <div className="page-shell">
-            <div className="page-section-intro">
-              <h2 id="service-process">{t(`${i18nKey}.process.title`)}</h2>
-            </div>
-            <ol className="service-steps">
-              {stepList.map((step, index) => (
-                <li key={step} className="service-step">
-                  <span className="service-step-num" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <p>{step}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )}
 
       <section className="page-cta-band">
         <div className="page-shell">

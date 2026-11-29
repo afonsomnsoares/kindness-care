@@ -17,7 +17,6 @@
     "medicalAssistance": "Medical Assistance",
     "caregiverSupport": "Caregiver and Family Support",
     "postpartumSupport": "Postpartum Support",
-    "healthTourism": "Health and Wellness Tourism",
     "pousadasPortugal": "Pousadas de Portugal",
     "testimonials": "Testimonials",
     "skip": "Skip to content",
@@ -32,9 +31,10 @@
     "overview": "Overview",
     "servicesCare": "Care services"
   },
+  "forms": {
+    "tooFastToast": "Please wait a moment and try again."
+  },
   "servicePage": {
-    "forWhomEyebrow": "Who it is for",
-    "forWhomTitle": "This service is for you if…",
     "subNavLabel": "Kindness Care services",
     "cta": {
       "title": "Want to talk about this service?",
@@ -57,7 +57,6 @@
     "medical": "Medical Assistance",
     "caregiver": "Caregiver Support",
     "postpartum": "Postpartum Support",
-    "healthTourism": "Health Tourism",
     "contacts": "Contacts",
     "contactTitle": "Contact",
     "phone1": "+351 968 844 420",
@@ -150,19 +149,6 @@
             "Support for postpartum recovery",
             "Guidance on breastfeeding",
             "Assistance with baby routines"
-          ],
-          "button": "Learn more"
-        },
-        {
-          "title": "Health and Wellness Tourism",
-          "description": "Personalized care for guests at the Pousadas of Viana do Castelo, Porto and Santa Maria do Bouro.",
-          "features": [
-            "Support with self-care",
-            "Rehabilitation (motor and respiratory)",
-            "Wound care",
-            "Administration of injections",
-            "Support with medication",
-            "Support for families with members who have special needs"
           ],
           "button": "Learn more"
         }
@@ -270,13 +256,13 @@
       "photoPlaceholder": "Photo coming soon",
       "people": [
         {
-          "name": "Armando Manuel",
+          "name": "Armando Augusto",
           "role": "Co-founder",
           "bio": "",
           "photoKey": "armandoManuel"
         },
         {
-          "name": "Cláudia Oliveira",
+          "name": "Cláudia Augusto",
           "role": "Co-founder",
           "bio": "",
           "photoKey": "claudiaOliveira"
@@ -404,15 +390,6 @@
       "description": "We provide home support services to individuals who require assistance with companionship and cognitive stimulation, accompaniment to appointments, among other needs. Our goal is to help individuals maintain the conditions to remain in their own homes, with their families, with dignity.",
       "alt": "Home Support - Care at home"
     },
-    "forWhom": "For older adults or people with reduced autonomy who want to stay at home safely, with hygiene support, companionship and help with daily routines.",
-    "process": {
-      "title": "How this service works",
-      "steps": [
-        "Initial contact to understand needs and availability",
-        "Home assessment and definition of the support plan",
-        "Ongoing follow-up with the family and care adjustments"
-      ]
-    },
     "seoTitle": "Home Support in Braga, Porto and Viana",
     "seoDescription": "Professional home support: companionship, hygiene, cognitive stimulation and accompaniment to appointments. Phone line available 24 hours."
   },
@@ -425,15 +402,6 @@
       "title": "Nursing and Rehabilitation",
       "description": "A team of skilled professionals provides nursing and rehabilitation nursing care (including motor and respiratory rehabilitation, among others) at home.",
       "alt": "Home Nursing and Rehabilitation"
-    },
-    "forWhom": "For anyone who needs nursing care, motor or respiratory rehabilitation, medication management or functional recovery without leaving home.",
-    "process": {
-      "title": "How this service works",
-      "steps": [
-        "Clinical triage and definition of recovery goals",
-        "Individual nursing and/or rehabilitation plan",
-        "Regular reassessment and coordination with the family"
-      ]
     },
     "seoTitle": "Home Nursing and Rehabilitation",
     "seoDescription": "Nursing and motor and respiratory rehabilitation care at home in Braga, Porto and Viana do Castelo. Phone line available 24 hours."
@@ -448,15 +416,6 @@
       "description": "An internal medicine physician provides medical consultations in the comfort of your home, eliminating the need for travel to healthcare facilities.",
       "alt": "Home Medical Assistance"
     },
-    "forWhom": "For people with reduced mobility, chronic conditions, or anyone who needs a home medical consultation without traveling to a healthcare facility.",
-    "process": {
-      "title": "How this service works",
-      "steps": [
-        "Consultation request and collection of relevant clinical information",
-        "Home visit with an internal medicine doctor",
-        "Treatment plan and coordination with other care when needed"
-      ]
-    },
     "seoTitle": "Home Medical Assistance",
     "seoDescription": "Internal medicine consultations at home in Braga, Porto and Viana do Castelo. Avoid travel and receive clinical care at home."
   },
@@ -469,15 +428,6 @@
       "title": "Caregiver and Family Support",
       "description": "We empower caregivers to feel prepared in caring for their family members and provide support for their questions and needs.",
       "alt": "Caregiver and family support"
-    },
-    "forWhom": "For family members and caregivers who need guidance, listening and practical training to care sustainably and with more confidence.",
-    "process": {
-      "title": "How this service works",
-      "steps": [
-        "Initial conversation about the family context and challenges",
-        "Practical guidance and emotional support for the caregiver",
-        "Follow-up to strengthen autonomy and family balance"
-      ]
     },
     "seoTitle": "Caregiver and Family Support",
     "seoDescription": "Guidance and support for family caregivers: practical training, listening and follow-up to care with more confidence and balance."
@@ -492,56 +442,8 @@
       "description": "Support for the mother and newborn during the postpartum period, helping to maintain family balance during a challenging time of transition for the entire family.",
       "alt": "Postpartum support for mother and newborn"
     },
-    "forWhom": "For mothers and families in the postpartum period who need support with recovery, breastfeeding and baby routines at home.",
-    "process": {
-      "title": "How this service works",
-      "steps": [
-        "Contact to understand the postpartum stage and family needs",
-        "Personalized support for mother and newborn at home",
-        "Ongoing guidance on routines, recovery and emotional wellbeing"
-      ]
-    },
     "seoTitle": "Postpartum Support at Home",
     "seoDescription": "Specialized care for mother and newborn after birth, in the comfort of home, in Braga, Porto and Viana do Castelo."
-  },
-  "healthTourismService": {
-    "hero": {
-      "title": "Health and Wellness Tourism",
-      "subtitle": "Specialized healthcare in unique settings across Portugal"
-    },
-    "content": {
-      "title": "Health and Wellness Tourism",
-      "description": "Kindness & Care, in partnership with Pousadas de Portugal, offers personalized personal care and health services during stays at the Pousadas of Viana do Castelo, Porto and Santa Maria do Bouro — safe, human-centered experiences where body and soul find comfort.",
-      "intro": "Among the services provided are:",
-      "features": [
-        "Self-Care Assistance (Hygiene, Meals, etc.)",
-        "Rehabilitation (Motor and Respiratory)",
-        "Wound Care",
-        "Administration of Injections",
-        "Medication Management Support",
-        "Respite Care for Caregivers",
-        "Family Support (Postpartum, Families with Children and/or Seniors with Special Needs)",
-        "Senior Companion Services (Including Outings) and Cognitive Stimulation",
-        "Medical Consultations"
-      ],
-      "alt": "Health and wellness tourism at Pousadas de Portugal"
-    },
-    "cta": {
-      "title": "How to access our services?",
-      "text": "Fill out the form and we will contact you to explain how our services work in order to meet your needs.",
-      "button": "Fill Form"
-    },
-    "forWhom": "For Pousadas de Portugal guests and families who need health or personal care support during their stay, with safety and discretion.",
-    "process": {
-      "title": "How this service works",
-      "steps": [
-        "Request via form before or during the stay",
-        "Needs confirmation and coordination with the Pousada",
-        "On-site care delivery with personalized follow-up"
-      ]
-    },
-    "seoTitle": "Health and Wellness Tourism | Pousadas",
-    "seoDescription": "Personalized health care during your stay at Pousadas de Portugal in Viana do Castelo, Porto and Santa Maria do Bouro."
   },
   "contacts": {
     "hero": {
@@ -756,7 +658,7 @@
       {
         "heading": "10A. Contact forms",
         "paragraphs": [
-          "Website forms (Contacts and Pousadas) are processed on our hosting (Vercel) and sent by email through Resend to geral@kindnesscare.pt, with an automatic confirmation to the address you provide.",
+          "Website forms (Contacts and Pousadas) are sent through Web3Forms to geral@kindnesscare.pt so we can reply to your request. Web3Forms processes the submission on our behalf as a form delivery provider.",
           "Form data is processed to respond to your request and is kept only as long as needed for that purpose, unless a legal obligation requires otherwise."
         ]
       },
