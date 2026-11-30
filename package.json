@@ -9,6 +9,7 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^13.5.0",
+    "@vercel/analytics": "^2.0.1",
     "i18next": "^26.3.1",
     "i18next-browser-languagedetector": "^8.2.1",
     "lucide-react": "^0.548.0",
@@ -27,6 +28,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build && node scripts/prerender-seo.js",
     "prerender-seo": "node scripts/prerender-seo.js",
+    "generate-favicon": "node scripts/generate-favicon.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "convert-images": "node scripts/convert-images.js"
