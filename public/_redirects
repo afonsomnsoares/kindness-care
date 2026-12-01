@@ -1,6 +1,8 @@
 # Netlify: known routes are prerendered as folders.
 # Unknown paths should return a real 404 (not a soft SPA 200).
 # Canonical URLs have no trailing slash (same rule as .htaccess).
+/turismo-saude-bem-estar    /pousadas-portugal    301
+/en/health-tourism    /en/pousadas-portugal    301
 /perguntas-frequentes    /    301
 /en/faq    /en    301
 /testumunhos    /testemunhos    301

@@ -15,8 +15,6 @@ languageDetector.addDetector({
   },
 });
 
-const initialLanguage = languageFromPathname();
-
 i18n
   .use(languageDetector)
   .use(initReactI18next)
@@ -25,7 +23,6 @@ i18n
       pt: { translation: { ...translationPT, ...pillarsPT } },
       en: { translation: { ...translationEN, ...pillarsEN } },
     },
-    lng: initialLanguage,
     fallbackLng: 'pt',
     supportedLngs: ['pt', 'en'],
     detection: {

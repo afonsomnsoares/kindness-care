@@ -8,15 +8,12 @@ function useAntiSpam() {
 
   const isHoneypotTriggered = () => honeypot.trim() !== '';
   const isTooFast = () => Date.now() - mountedAt.current < MIN_FILL_TIME_MS;
-  const isBot = () => isHoneypotTriggered() || isTooFast();
 
   return {
     honeypot,
     setHoneypot,
-    isBot,
     isHoneypotTriggered,
     isTooFast,
-    startedAt: mountedAt.current,
   };
 }
 

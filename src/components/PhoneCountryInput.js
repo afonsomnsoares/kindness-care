@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { languageFromPathname } from '../i18n/language';
 import { COUNTRY_DIAL_CODES, findCountryByCode } from '../data/countryDialCodes';
 import './PhoneCountryInput.css';
 
@@ -18,13 +19,18 @@ function PhoneCountryInput({
   countryLabel,
   required = false,
 }) {
-  const { i18n } = useTranslation();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [activeIndex, setActiveIndex] = useState(0);
   const rootRef = useRef(null);
+  const triggerRef = useRef(null);
   const searchRef = useRef(null);
+  const listRef = useRef(null);
+  const optionRefs = useRef(new Map());
+  const listboxId = useId();
 
-  const locale = i18n.language?.startsWith('en') ? 'en' : 'pt';
+  const locale = languageFromPathname(pathname) === 'en' ? 'en-GB' : 'pt-PT';
   const regionNames = useMemo(
     () => new Intl.DisplayNames([locale], { type: 'region' }),
     [locale]
@@ -57,6 +63,11 @@ function PhoneCountryInput({
   }, [countries, query]);
 
   useEffect(() => {
+    const index = filtered.findIndex((country) => country.code === selected.code);
+    setActiveIndex(index >= 0 ? index : 0);
+  }, [filtered, selected.code]);
+
+  useEffect(() => {
     if (!open) return undefined;
     searchRef.current?.focus();
     const onPointer = (event) => {
@@ -65,36 +76,73 @@ function PhoneCountryInput({
         setQuery('');
       }
     };
-    const onKey = (event) => {
-      if (event.key === 'Escape') {
-        setOpen(false);
-        setQuery('');
-      }
-    };
     document.addEventListener('mousedown', onPointer);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onPointer);
-      document.removeEventListener('keydown', onKey);
-    };
+    return () => document.removeEventListener('mousedown', onPointer);
   }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const activeCountry = filtered[activeIndex];
+    if (activeCountry) {
+      optionRefs.current.get(activeCountry.code)?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [open, activeIndex, filtered]);
+
+  const closeMenu = (restoreFocus = false) => {
+    setOpen(false);
+    setQuery('');
+    if (restoreFocus) triggerRef.current?.focus();
+  };
 
   const selectCountry = (country) => {
     onCountryChange(country);
-    setOpen(false);
-    setQuery('');
+    closeMenu(true);
   };
+
+  const handleSearchKeyDown = (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMenu(true);
+      return;
+    }
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      const country = filtered[activeIndex];
+      if (country) selectCountry(country);
+      return;
+    }
+
+    let next = activeIndex;
+    if (event.key === 'ArrowDown') {
+      next = filtered.length ? (activeIndex + 1) % filtered.length : 0;
+    } else if (event.key === 'ArrowUp') {
+      next = filtered.length ? (activeIndex - 1 + filtered.length) % filtered.length : 0;
+    } else if (event.key === 'Home') {
+      next = 0;
+    } else if (event.key === 'End') {
+      next = Math.max(filtered.length - 1, 0);
+    } else {
+      return;
+    }
+    event.preventDefault();
+    setActiveIndex(next);
+  };
+
+  const activeCountry = filtered[activeIndex];
+  const activeOptionId = activeCountry ? `${listboxId}-option-${activeCountry.code}` : undefined;
 
   return (
     <div className="phone-country-input" ref={rootRef}>
       <div className="phone-country-controls">
         <button
           type="button"
+          ref={triggerRef}
           className="phone-country-trigger"
           aria-label={countryLabel}
           aria-haspopup="listbox"
           aria-expanded={open}
-          onClick={() => setOpen((prev) => !prev)}
+          aria-controls={open ? listboxId : undefined}
+          onClick={() => (open ? closeMenu(true) : setOpen(true))}
         >
           <img
             className="phone-country-flag"
@@ -122,44 +170,60 @@ function PhoneCountryInput({
       </div>
 
       {open ? (
-        <div className="phone-country-menu" role="listbox" aria-label={countryLabel}>
+        <div className="phone-country-menu">
           <input
             ref={searchRef}
             type="search"
+            role="combobox"
             className="phone-country-search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={handleSearchKeyDown}
             placeholder={countryLabel}
             aria-label={countryLabel}
+            aria-expanded="true"
+            aria-controls={listboxId}
+            aria-autocomplete="list"
+            aria-activedescendant={activeOptionId}
           />
-          <ul className="phone-country-list">
-            {filtered.map((country) => (
-              <li key={country.code}>
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={country.code === selected.code}
-                  className={
-                    country.code === selected.code
-                      ? 'phone-country-option is-selected'
-                      : 'phone-country-option'
-                  }
-                  onClick={() => selectCountry(country)}
-                >
-                  <img
-                    className="phone-country-flag"
-                    src={flagSrc(country.code)}
-                    alt=""
-                    width="20"
-                    height="15"
-                    loading="lazy"
-                  />
-                  <span className="phone-country-name">{country.label}</span>
-                  <span className="phone-country-option-dial">{country.dialCode}</span>
-                </button>
-              </li>
+          <div
+            ref={listRef}
+            role="listbox"
+            id={listboxId}
+            className="phone-country-list"
+            aria-label={countryLabel}
+          >
+            {filtered.map((country, index) => (
+              <div
+                key={country.code}
+                ref={(element) => {
+                  if (element) optionRefs.current.set(country.code, element);
+                  else optionRefs.current.delete(country.code);
+                }}
+                id={`${listboxId}-option-${country.code}`}
+                role="option"
+                aria-selected={index === activeIndex}
+                className={[
+                  'phone-country-option',
+                  country.code === selected.code ? 'is-selected' : '',
+                  index === activeIndex ? 'is-active' : '',
+                ].filter(Boolean).join(' ')}
+                onMouseEnter={() => setActiveIndex(index)}
+                onClick={() => selectCountry(country)}
+              >
+                <img
+                  className="phone-country-flag"
+                  src={flagSrc(country.code)}
+                  alt=""
+                  width="20"
+                  height="15"
+                  loading="lazy"
+                />
+                <span className="phone-country-name">{country.label}</span>
+                <span className="phone-country-option-dial">{country.dialCode}</span>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       ) : null}
     </div>

@@ -1,10 +1,12 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { languageFromPathname } from '../i18n/language';
 import './CookieConsent.css';
 import {
   CONSENT_ACCEPTED,
   CONSENT_REJECTED,
+  clearAnalyticsCookies,
+  getConsent,
   saveConsent,
 } from '../utils/consent';
 
@@ -14,11 +16,37 @@ function CookieConsent() {
   const acceptRef = useRef(null);
   const dialogRef = useRef(null);
   const returnFocusRef = useRef(null);
+  const inertedRef = useRef([]);
   const location = useLocation();
   const isEnglish = languageFromPathname(location.pathname) === 'en';
 
+  const restoreInert = useCallback(() => {
+    inertedRef.current.forEach(({ element, ariaHidden }) => {
+      element.inert = false;
+      if (ariaHidden === null) element.removeAttribute('aria-hidden');
+      else element.setAttribute('aria-hidden', ariaHidden);
+    });
+    inertedRef.current = [];
+  }, []);
+
+  const closeBanner = useCallback((value) => {
+    if (value === CONSENT_REJECTED) clearAnalyticsCookies();
+    saveConsent(value);
+    restoreInert();
+    setVisible(false);
+    const back = returnFocusRef.current;
+    returnFocusRef.current = null;
+    if (back instanceof HTMLElement && document.contains(back)) {
+      back.focus();
+    }
+  }, [restoreInert]);
+
+  const accept = useCallback(() => closeBanner(CONSENT_ACCEPTED), [closeBanner]);
+  const reject = useCallback(() => closeBanner(CONSENT_REJECTED), [closeBanner]);
+
   useEffect(() => {
     const open = () => {
+      if (getConsent()) return;
       const active = document.activeElement;
       const dialog = dialogRef.current;
       if (active instanceof HTMLElement && !dialog?.contains(active)) {
@@ -27,15 +55,9 @@ function CookieConsent() {
       setVisible(true);
       setFocusNonce((nonce) => nonce + 1);
     };
-    let consent = null;
-    try {
-      consent = localStorage.getItem('cookieConsent');
-    } catch {
-      consent = null;
-    }
     window.addEventListener('kc-open-cookies', open);
-    let timer;
-    if (!consent) timer = setTimeout(open, 1000);
+    // Primeira visita (ou consentimento expirado): pedir decisão ao utilizador.
+    const timer = getConsent() ? null : setTimeout(open, 1000);
     return () => {
       window.removeEventListener('kc-open-cookies', open);
       if (timer) clearTimeout(timer);
@@ -47,6 +69,11 @@ function CookieConsent() {
     acceptRef.current?.focus({ preventScroll: true });
     const dialog = dialogRef.current;
     const onKey = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        reject();
+        return;
+      }
       if (event.key !== 'Tab' || !dialog) return;
       const items = [...dialog.querySelectorAll('a[href], button:not([disabled])')];
       if (items.length === 0) return;
@@ -68,25 +95,28 @@ function CookieConsent() {
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [visible, focusNonce]);
+  }, [visible, focusNonce, reject]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('cookie-open', visible);
     return () => document.documentElement.classList.remove('cookie-open');
   }, [visible]);
 
-  const closeBanner = (value) => {
-    saveConsent(value);
-    setVisible(false);
-    const back = returnFocusRef.current;
-    returnFocusRef.current = null;
-    if (back instanceof HTMLElement && document.contains(back)) {
-      back.focus();
-    }
-  };
-
-  const accept = () => closeBanner(CONSENT_ACCEPTED);
-  const reject = () => closeBanner(CONSENT_REJECTED);
+  useEffect(() => {
+    if (!visible) return undefined;
+    const dialog = dialogRef.current;
+    const container = dialog?.parentElement;
+    if (!container) return undefined;
+    const inerted = [...container.children]
+      .filter((element) => element !== dialog && !element.contains(dialog))
+      .map((element) => ({ element, ariaHidden: element.getAttribute('aria-hidden') }));
+    inertedRef.current = inerted;
+    inerted.forEach(({ element }) => {
+      element.inert = true;
+      element.setAttribute('aria-hidden', 'true');
+    });
+    return restoreInert;
+  }, [visible, restoreInert]);
 
   if (!visible) return null;
 

@@ -38,7 +38,7 @@ test('renderiza a página inicial sem rebentar', async () => {
 test('navega para uma rota conhecida em inglês (/en/contacts)', async () => {
   renderAt('/en/contacts', 'en');
 
-  expect(await screen.findByText('Send Us a Message')).toBeInTheDocument();
+  expect(await screen.findByText(/send us a message/i)).toBeInTheDocument();
 });
 
 test('mostra a página 404 para uma rota desconhecida', async () => {

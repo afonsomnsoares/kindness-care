@@ -3,11 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { useToast } from '../components/Toast';
 import useAntiSpam from './useAntiSpam';
 
-const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+const CONTACT_ENDPOINT = '/api/contact';
 
 /**
  * Shared form state + anti-spam for Contacts.js and PousadasForm.js.
- * Submits to Web3Forms (https://api.web3forms.com/submit).
+ *
+ * Submissions go to our own serverless function, which holds the Web3Forms
+ * access key server-side and performs validation / rate limiting. The browser
+ * never sees the mail service credentials.
  *
  * @param {object} params
  * @param {object} params.initialData
@@ -54,45 +57,32 @@ function useContactForm({ initialData, buildPayload, successKey, errorKey }) {
       return;
     }
 
-    const accessKey = process.env.REACT_APP_WEB3FORMS_ACCESS_KEY || '';
-    if (!accessKey) {
-      console.error('REACT_APP_WEB3FORMS_ACCESS_KEY is not configured.');
-      addToast(t(errorKey), 'error');
-      return;
-    }
-
     setIsSubmitting(true);
 
     try {
       const payload = buildPayload(formData);
-      const isPousadas = payload._type === 'pousadas';
-      const subject = isPousadas
-        ? `Pedido Pousadas de Portugal - ${payload.nome || ''}`.trim()
-        : `Novo Contacto Website - ${payload.nome || ''}${
-            payload.assunto ? ` (${payload.assunto})` : ''
-          }`.trim();
+      const turnstileToken = typeof window !== 'undefined' && window.turnstile
+        ? window.turnstile.getResponse?.() || ''
+        : '';
 
-      const response = await fetch(WEB3FORMS_URL, {
+      const response = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          access_key: accessKey,
-          subject,
-          from_name: 'Kindness & Care',
-          replyto: payload.email,
-          email: payload.email,
-          botcheck: false,
-          lang: i18n.language?.startsWith('en') ? 'en' : 'pt',
           ...payload,
+          website: honeypot,
+          consent: true,
+          lang: i18n.language?.startsWith('en') ? 'en' : 'pt',
+          'cf-turnstile-response': turnstileToken,
         }),
       });
 
       const result = await response.json();
 
-      if (result.success) {
+      if (response.ok && result.success) {
         addToast(t(successKey), 'success');
         setFormData(initialDataRef.current);
         setHoneypot('');
@@ -100,6 +90,9 @@ function useContactForm({ initialData, buildPayload, successKey, errorKey }) {
         throw new Error(result.message || 'Erro no envio');
       }
     } catch (error) {
+      if (process.env.NODE_ENV !== 'production') {
+        console.error('Contact submission failed:', error.message);
+      }
       addToast(t(errorKey), 'error');
     } finally {
       setIsSubmitting(false);

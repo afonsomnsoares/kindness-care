@@ -1,9 +1,10 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useLocalizedPath } from '../i18n/useLocalizedPath';
+import { languageFromPathname } from '../i18n/language';
 import { MetaTags } from '../components/MetaTags';
-import { getOrganizationSchema, getWebsiteSchema } from '../seo/organization';
+import { getOrganizationSchema, getWebsiteSchema, PHONE_NUMBER, WHATSAPP_URL } from '../seo/organization';
 import './Home.css';
 import heroImage from '../images/home-hero.webp';
 import sobreNos1 from '../images/about-us-primary.webp';
@@ -12,14 +13,15 @@ import parceiro2 from '../images/partner-universidade-do-minho.webp';
 import parceiro3 from '../images/partner-snqtb-saude.webp';
 import parceiro4 from '../images/partner-iasfa.webp';
 import parceiro5 from '../images/partner-acfab.webp';
+import parceiro6 from '../images/partner-afum.webp';
 import pillarCare from '../images/kindness-care.webp';
 import pillarLongevity from '../images/kindness-longevity.webp';
 import pillarAcademy from '../images/kindness-academy.webp';
 import pillarExperiences from '../images/kindness-experiences.webp';
 
 function Home() {
-  const { t, i18n } = useTranslation();
-  const homePath = useLocalizedPath('home');
+  const { t } = useTranslation();
+  const { pathname } = useLocation();
   const contactsPath = useLocalizedPath('contacts');
   const historyPath = useLocalizedPath('history');
   const testimonialsPath = useLocalizedPath('testimonials');
@@ -27,7 +29,7 @@ function Home() {
   const longevityPath = useLocalizedPath('longevity');
   const academyPath = useLocalizedPath('academy');
   const experiencesPath = useLocalizedPath('experiences');
-  const lang = i18n.language?.startsWith('en') ? 'en' : 'pt';
+  const lang = languageFromPathname(pathname);
 
   const pillars = [
     {
@@ -61,10 +63,9 @@ function Home() {
   ];
 
   const handleWhatsAppClick = () => {
-    const phoneNumber = '351968844420';
     const message = t('home.whatsappMessage');
     const encodedMessage = encodeURIComponent(message);
-    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank', 'noopener,noreferrer');
+    window.open(`${WHATSAPP_URL}?text=${encodedMessage}`, '_blank', 'noopener,noreferrer');
   };
 
   const parceiros = [
@@ -72,6 +73,7 @@ function Home() {
     { id: 2, nome: t('home.partners.names.2'), imagem: parceiro3 },
     { id: 3, nome: t('home.partners.names.3'), imagem: parceiro4 },
     { id: 4, nome: t('home.partners.names.4'), imagem: parceiro5 },
+    { id: 5, nome: t('home.partners.names.5'), imagem: parceiro6 },
   ];
 
   const aboutParagraphs = t('home.about.paragraphs', { returnObjects: true });
@@ -86,7 +88,6 @@ function Home() {
       <MetaTags
         title={t('home.seoTitle')}
         description={t('home.seoDescription')}
-        url={homePath}
         schema={homeSchema}
       />
 
@@ -200,7 +201,7 @@ function Home() {
             <p>{t('home.contactSection.subtitle')}</p>
           </div>
           <div className="contact-band-actions">
-            <a className="hero-contact-button" href="tel:+351968844420">
+            <a className="hero-contact-button" href={`tel:${PHONE_NUMBER}`}>
               {t('home.contactSection.phone.button')}
             </a>
             <Link className="hero-secondary-button" to={contactsPath}>

@@ -1,44 +1,42 @@
+import pagesConfig from '../seo/pages.json';
+
+// Route paths have a single source of truth: src/seo/pages.json.
+// Keep the same exported shape/keys so existing consumers do not change.
+const ROUTE_KEYS = [
+  'home',
+  'history',
+  'valueProposal',
+  'mission',
+  'care',
+  'longevity',
+  'academy',
+  'experiences',
+  'homeCare',
+  'nursing',
+  'medical',
+  'caregiver',
+  'postpartum',
+  'contacts',
+  'pousadas',
+  'privacy',
+  'terms',
+  'testimonials',
+];
+
+function routesFor(lang) {
+  return ROUTE_KEYS.reduce((routes, key) => {
+    const page = pagesConfig.pages.find((item) => item.key === key);
+    if (!page || !page[lang]) {
+      throw new Error(`Missing ${lang} route for "${key}" in pages.json`);
+    }
+    routes[key] = page[lang];
+    return routes;
+  }, {});
+}
+
 const routes = {
-  pt: {
-    home: '/',
-    history: '/historia',
-    valueProposal: '/proposta-de-valor',
-    mission: '/missao-objetivos-valores',
-    care: '/kindness-care',
-    longevity: '/kindness-longevity',
-    academy: '/kindness-academy',
-    experiences: '/kindness-experiences',
-    homeCare: '/apoio-domiciliario',
-    nursing: '/enfermagem-reabilitacao',
-    medical: '/assistencia-medica',
-    caregiver: '/apoio-cuidador-familia',
-    postpartum: '/apoio-pos-parto',
-    contacts: '/contactos',
-    pousadas: '/pousadas-portugal',
-    privacy: '/privacidade',
-    terms: '/termos',
-    testimonials: '/testemunhos',
-  },
-  en: {
-    home: '/en',
-    history: '/en/history',
-    valueProposal: '/en/value-proposal',
-    mission: '/en/mission-objectives-values',
-    care: '/en/kindness-care',
-    longevity: '/en/kindness-longevity',
-    academy: '/en/kindness-academy',
-    experiences: '/en/kindness-experiences',
-    homeCare: '/en/home-care',
-    nursing: '/en/nursing-rehabilitation',
-    medical: '/en/medical-assistance',
-    caregiver: '/en/caregiver-support',
-    postpartum: '/en/postpartum-support',
-    contacts: '/en/contacts',
-    pousadas: '/en/pousadas-portugal',
-    privacy: '/en/privacy',
-    terms: '/en/terms',
-    testimonials: '/en/testimonials',
-  },
+  pt: routesFor('pt'),
+  en: routesFor('en'),
 };
 
 export default routes;

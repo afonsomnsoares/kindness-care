@@ -2,7 +2,7 @@
  * Post-build SEO prerender:
  * - Writes route-specific HTML shells with title/description/canonical/hreflang
  * - Injects company, page and breadcrumb JSON-LD (not company markup alone)
- * - Regenerates sitemap.xml with all PT + EN locs
+ * - Regenerates build/sitemap.xml with all PT + EN locs
  *
  * Company fields mirror src/seo/organization.js. Run after `react-scripts build`.
  */
@@ -24,7 +24,7 @@ const en = {
 };
 
 const BASE = pagesConfig.baseUrl;
-const today = new Date().toISOString().slice(0, 10);
+const HEAD_MARKER = 'data-prerender-seo="head"';
 const ALL_WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 function cities(names) {
@@ -262,26 +262,28 @@ function injectHead(html, { lang, title, description, canonical, ptUrl, enUrl, s
   next = next.replace(/<meta name="twitter:[^"]+" content="[^"]*"\s*\/?>/g, '');
   next = next.replace(/<script[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, '');
 
+  // Every injected head tag is marked so SEO.js can remove the static copy
+  // before Helmet re-creates it on the client (no duplicate canonical/OG tags).
   const headInject = `
-    <link rel="canonical" href="${canonical}" />
-    <link rel="alternate" hreflang="pt" href="${ptUrl}" />
-    <link rel="alternate" hreflang="en" href="${enUrl}" />
-    <link rel="alternate" hreflang="x-default" href="${ptUrl}" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="${canonical}" />
-    <meta property="og:title" content="${escapeHtml(fullTitle)}" />
-    <meta property="og:description" content="${escapeHtml(description)}" />
-    <meta property="og:image" content="${pagesConfig.defaultImage}" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="${locale}" />
-    <meta property="og:locale:alternate" content="${altLocale}" />
-    <meta property="og:site_name" content="Kindness & Care" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="${canonical}" />
-    <meta name="twitter:title" content="${escapeHtml(fullTitle)}" />
-    <meta name="twitter:description" content="${escapeHtml(description)}" />
-    <meta name="twitter:image" content="${pagesConfig.defaultImage}" />
+    <link rel="canonical" href="${canonical}" ${HEAD_MARKER} />
+    <link rel="alternate" hreflang="pt-PT" href="${ptUrl}" ${HEAD_MARKER} />
+    <link rel="alternate" hreflang="en-GB" href="${enUrl}" ${HEAD_MARKER} />
+    <link rel="alternate" hreflang="x-default" href="${ptUrl}" ${HEAD_MARKER} />
+    <meta property="og:type" content="website" ${HEAD_MARKER} />
+    <meta property="og:url" content="${canonical}" ${HEAD_MARKER} />
+    <meta property="og:title" content="${escapeHtml(fullTitle)}" ${HEAD_MARKER} />
+    <meta property="og:description" content="${escapeHtml(description)}" ${HEAD_MARKER} />
+    <meta property="og:image" content="${pagesConfig.defaultImage}" ${HEAD_MARKER} />
+    <meta property="og:image:width" content="1200" ${HEAD_MARKER} />
+    <meta property="og:image:height" content="630" ${HEAD_MARKER} />
+    <meta property="og:locale" content="${locale}" ${HEAD_MARKER} />
+    <meta property="og:locale:alternate" content="${altLocale}" ${HEAD_MARKER} />
+    <meta property="og:site_name" content="Kindness & Care" ${HEAD_MARKER} />
+    <meta name="twitter:card" content="summary_large_image" ${HEAD_MARKER} />
+    <meta name="twitter:url" content="${canonical}" ${HEAD_MARKER} />
+    <meta name="twitter:title" content="${escapeHtml(fullTitle)}" ${HEAD_MARKER} />
+    <meta name="twitter:description" content="${escapeHtml(description)}" ${HEAD_MARKER} />
+    <meta name="twitter:image" content="${pagesConfig.defaultImage}" ${HEAD_MARKER} />
     <script type="application/ld+json" data-prerender-seo="true">${jsonForHtml(schema)}</script>
   `;
 
@@ -308,17 +310,24 @@ function routeFile(routePath) {
   return path.join(buildDir, routePath.replace(/^\//, ''), 'index.html');
 }
 
-function assertPagesInApp() {
-  const app = fs.readFileSync(path.join(root, 'src/App.js'), 'utf8');
-  const routePaths = new Set([...app.matchAll(/<Route\s+path="([^"]+)"/g)].map((match) => match[1]));
-  const missing = [];
+function assertPagesConfig() {
+  // App.js now consumes pages.json, so there are no literal <Route path> tags
+  // to cross-check. Validate the config itself instead.
+  const problems = [];
+  const paths = new Set();
   for (const page of pagesConfig.pages) {
+    for (const field of ['key', 'pt', 'en', 'component']) {
+      if (!page[field]) problems.push(`${page.key || '<no key>'}: missing ${field}`);
+    }
     for (const lang of ['pt', 'en']) {
-      if (!routePaths.has(page[lang])) missing.push(page[lang]);
+      const routePath = page[lang];
+      if (!routePath) continue;
+      if (paths.has(routePath)) problems.push(`duplicate path ${routePath}`);
+      paths.add(routePath);
     }
   }
-  if (missing.length) {
-    console.error(`pages.json routes missing from App.js: ${missing.join(', ')}`);
+  if (problems.length) {
+    console.error(`invalid pages.json: ${problems.join(', ')}`);
     process.exit(1);
   }
 }
@@ -330,7 +339,8 @@ function assertShell(routePath, html) {
     problems.push('lang');
   }
   if (!html.includes(`rel="canonical" href="${canonical}"`)) problems.push('canonical');
-  if (!html.includes('hreflang="pt"') || !html.includes('hreflang="en"') || !html.includes('hreflang="x-default"')) {
+  const hasHreflang = (...values) => values.some((value) => html.includes(`hreflang="${value}"`));
+  if (!hasHreflang('pt', 'pt-PT') || !hasHreflang('en', 'en-GB') || !html.includes('hreflang="x-default"')) {
     problems.push('hreflang');
   }
   if (!html.includes('<title>') || html.includes('<title></title>')) problems.push('title');
@@ -351,9 +361,9 @@ function buildSitemap() {
       const loc = abs(page[lang]);
       urls.push(`  <url>
     <loc>${loc}</loc>
-    <lastmod>${today}</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt" href="${abs(page.pt)}" />
-    <xhtml:link rel="alternate" hreflang="en" href="${abs(page.en)}" />
+    <lastmod>${page.lastmod}</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="${abs(page.pt)}" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="${abs(page.en)}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${abs(page.pt)}" />
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
@@ -368,9 +378,9 @@ ${urls.join('\n')}
 </urlset>
 `;
 
+  // Build output only: public/sitemap.xml is not regenerated by this script.
   fs.writeFileSync(path.join(buildDir, 'sitemap.xml'), xml);
-  fs.writeFileSync(path.join(root, 'public/sitemap.xml'), xml);
-  console.log(`sitemap.xml updated (${urls.length} URLs)`);
+  console.log(`build/sitemap.xml written (${urls.length} URLs)`);
 }
 
 function main() {
@@ -379,7 +389,7 @@ function main() {
     process.exit(1);
   }
 
-  assertPagesInApp();
+  assertPagesConfig();
 
   const template = fs.readFileSync(path.join(buildDir, 'index.html'), 'utf8');
 

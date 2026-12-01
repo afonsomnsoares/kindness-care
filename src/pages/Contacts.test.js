@@ -11,9 +11,7 @@ i18n.changeLanguage('pt');
 
 // Testes de fumo (smoke tests) para o formulário de contacto:
 // - validação HTML5 dos campos obrigatórios bloqueia o envio;
-// - um envio válido chama Web3Forms com os dados certos.
-
-const WEB3FORMS_KEY = 'test-web3forms-access-key';
+// - um envio válido chama a função serverless /api/contact com os dados certos.
 
 function renderContacts() {
   return render(
@@ -28,7 +26,6 @@ function renderContacts() {
 }
 
 beforeEach(() => {
-  process.env.REACT_APP_WEB3FORMS_ACCESS_KEY = WEB3FORMS_KEY;
   global.fetch = jest.fn(() =>
     Promise.resolve({ json: () => Promise.resolve({ success: true }) })
   );
@@ -46,7 +43,7 @@ test('não envia o formulário se os campos obrigatórios estiverem vazios', asy
   expect(global.fetch).not.toHaveBeenCalled();
 });
 
-test('envia o formulário para Web3Forms quando os campos obrigatórios estão preenchidos', async () => {
+test('envia o formulário para /api/contact quando os campos obrigatórios estão preenchidos', async () => {
   // O anti-spam time-trap exige >= 3000ms entre a montagem e o envio
   // (ver src/hooks/useAntiSpam.js). Controlamos o tempo via Date.now
   // em vez de esperar 3s reais ou usar fake timers (que colidem com
@@ -69,12 +66,12 @@ test('envia o formulário para Web3Forms quando os campos obrigatórios estão p
   await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(1));
 
   const [url, options] = global.fetch.mock.calls[0];
-  expect(url).toBe('https://api.web3forms.com/submit');
+  expect(url).toBe('/api/contact');
   const body = JSON.parse(options.body);
   expect(body).toMatchObject({
-    access_key: WEB3FORMS_KEY,
-    from_name: 'Kindness & Care',
-    replyto: 'maria@example.com',
+    consent: true,
+    website: '',
+    lang: 'pt',
     nome: 'Maria Silva',
     email: 'maria@example.com',
     telefone: '+351 912 345 678',

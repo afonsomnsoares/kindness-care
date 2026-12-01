@@ -115,8 +115,13 @@
 }
 
 .phone-country-option:hover,
-.phone-country-option.is-selected {
+.phone-country-option.is-selected,
+.phone-country-option.is-active {
   background: var(--color-bg-light);
+}
+
+.phone-country-option.is-active {
+  box-shadow: inset 3px 0 0 var(--color-primary);
 }
 
 .phone-country-name {

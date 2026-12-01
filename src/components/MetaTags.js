@@ -95,13 +95,12 @@ export function MetaTags({
       <title>{fullTitle}</title>
       {description ? <meta name="description" content={description} /> : null}
       <meta name="robots" content={robots} />
-      <meta name="googlebot" content={robots} />
       {canonicalUrl ? <link rel="canonical" href={canonicalUrl} /> : null}
 
       {indexable && (
         <>
-          <link rel="alternate" hrefLang="pt" href={absoluteUrl(page.pt)} />
-          <link rel="alternate" hrefLang="en" href={absoluteUrl(page.en)} />
+          <link rel="alternate" hrefLang="pt-PT" href={absoluteUrl(page.pt)} />
+          <link rel="alternate" hrefLang="en-GB" href={absoluteUrl(page.en)} />
           <link rel="alternate" hrefLang="x-default" href={absoluteUrl(page.pt)} />
         </>
       )}

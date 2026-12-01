@@ -12,6 +12,7 @@ import { localizePath } from '../i18n/useLocalizedPath';
 
 function NavigationBar() {
   const [activeDropdown, setActiveDropdown] = useState(null);
+  const [hoveredDropdown, setHoveredDropdown] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef(null);
   const location = useLocation();
@@ -81,20 +82,26 @@ function NavigationBar() {
   const toggleMobileMenu = () => {
     setMobileMenuOpen(!mobileMenuOpen);
     setActiveDropdown(null);
+    setHoveredDropdown(null);
   };
 
   const closeAllMenus = () => {
     setActiveDropdown(null);
+    setHoveredDropdown(null);
     setMobileMenuOpen(false);
   };
 
   useEffect(() => {
     const onKey = (event) => {
-      if (event.key === 'Escape') setActiveDropdown(null);
+      if (event.key === 'Escape') {
+        setActiveDropdown(null);
+        setHoveredDropdown(null);
+      }
     };
     const onPointer = (event) => {
       if (!(event.target instanceof Element) || !event.target.closest('.nav-item')) {
         setActiveDropdown(null);
+        setHoveredDropdown(null);
       }
     };
     document.addEventListener('keydown', onKey);
@@ -122,6 +129,7 @@ function NavigationBar() {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setActiveDropdown(null);
+        setHoveredDropdown(null);
         setMobileMenuOpen(false);
         return;
       }
@@ -200,8 +208,8 @@ function NavigationBar() {
               <li
                 key={item.id}
                 className={`nav-item ${isItemActive(item) ? 'active' : ''} ${item.dropdown ? 'has-dropdown' : ''}`}
-                onMouseEnter={() => item.dropdown && setActiveDropdown(item.id)}
-                onMouseLeave={() => item.dropdown && setActiveDropdown(null)}
+                onMouseEnter={() => item.dropdown && setHoveredDropdown(item.id)}
+                onMouseLeave={() => item.dropdown && setHoveredDropdown(null)}
               >
                 <div className="nav-link-container">
                   {item.dropdown ? (
@@ -211,13 +219,13 @@ function NavigationBar() {
                         onClick={() => handleDropdownToggle(item.id)}
                         className="nav-link"
                         aria-haspopup="true"
-                        aria-expanded={activeDropdown === item.id}
+                        aria-expanded={activeDropdown === item.id || hoveredDropdown === item.id}
                         aria-controls={`dropdown-${item.id}`}
                       >
                         <span className="nav-label">{item.label}</span>
                         <span className="dropdown-arrow"><FaChevronDown /></span>
                       </button>
-                      {activeDropdown === item.id && (
+                      {(activeDropdown === item.id || hoveredDropdown === item.id) && (
                         <div className="dropdown-menu" id={`dropdown-${item.id}`}>
                           {item.dropdown.map((subItem) => (
                             <Link key={subItem.id} to={subItem.path} onClick={closeAllMenus} className="dropdown-item" aria-current={isActive(subItem.path) ? 'page' : undefined}>

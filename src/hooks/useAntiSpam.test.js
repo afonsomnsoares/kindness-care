@@ -14,7 +14,7 @@ describe('useAntiSpam', () => {
       jest.advanceTimersByTime(3100);
     });
 
-    expect(result.current.isBot()).toBe(false);
+    expect(result.current.isHoneypotTriggered() || result.current.isTooFast()).toBe(false);
     jest.useRealTimers();
   });
 
@@ -27,7 +27,7 @@ describe('useAntiSpam', () => {
       result.current.setHoneypot('spam');
     });
 
-    expect(result.current.isBot()).toBe(true);
+    expect(result.current.isHoneypotTriggered() || result.current.isTooFast()).toBe(true);
     jest.useRealTimers();
   });
 
@@ -39,7 +39,7 @@ describe('useAntiSpam', () => {
       jest.advanceTimersByTime(500);
     });
 
-    expect(result.current.isBot()).toBe(true);
+    expect(result.current.isHoneypotTriggered() || result.current.isTooFast()).toBe(true);
     jest.useRealTimers();
   });
 });

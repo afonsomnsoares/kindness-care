@@ -1,11 +1,21 @@
 import React, { useEffect } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useLocalizedPath } from '../i18n/useLocalizedPath';
+import { languageFromPathname } from '../i18n/language';
 import { MetaTags } from '../components/MetaTags';
 import PageHero from '../components/PageHero';
 import useContactForm from '../hooks/useContactForm';
-import { whatsAppHref } from '../utils/whatsapp';
+import {
+  BASE_URL,
+  EMAIL,
+  PHONE_DISPLAY,
+  PHONE_NUMBER,
+  SECONDARY_PHONE_DISPLAY,
+  SECONDARY_PHONE_NUMBER,
+  SITE_NAME,
+  WHATSAPP_URL,
+} from '../seo/organization';
 import './Contacts.css';
 
 const INITIAL_DATA = {
@@ -17,6 +27,20 @@ const INITIAL_DATA = {
   mensagem: '',
   privacy: false,
 };
+
+const SUBJECT_OPTIONS = [
+  { value: 'apoio-domiciliario', labelKey: 'contacts.form.subjects.homeCare' },
+  { value: 'enfermagem', labelKey: 'contacts.form.subjects.nursing' },
+  { value: 'medicina', labelKey: 'contacts.form.subjects.medical' },
+  { value: 'cuidador', labelKey: 'contacts.form.subjects.caregiver' },
+  { value: 'pos-parto', labelKey: 'contacts.form.subjects.postpartum' },
+  { value: 'pousadas', labelKey: 'contacts.form.subjects.pousadas' },
+  { value: 'longevidade', labelKey: 'contacts.form.subjects.longevity' },
+  { value: 'academia', labelKey: 'contacts.form.subjects.academy' },
+  { value: 'outro', labelKey: 'contacts.form.subjects.other' },
+];
+const SUBJECT_VALUES = new Set(SUBJECT_OPTIONS.map((option) => option.value));
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function buildPayload(formData) {
   return {
@@ -35,6 +59,8 @@ function buildPayload(formData) {
 
 function Contacts() {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const isEn = languageFromPathname(pathname) === 'en';
   const privacyPath = useLocalizedPath('privacy');
   const contactsPath = useLocalizedPath('contacts');
   const pousadasPath = useLocalizedPath('pousadas');
@@ -56,26 +82,48 @@ function Contacts() {
 
   useEffect(() => {
     const assunto = params.get('assunto');
-    if (assunto) {
-      setFormData((prev) => ({ ...prev, assunto }));
+    if (assunto && SUBJECT_VALUES.has(assunto)) {
+      setFormData((prev) => (prev.assunto === assunto ? prev : { ...prev, assunto }));
     }
   }, [params, setFormData]);
 
-  const whatsappUrl = whatsAppHref(t('contacts.form.whatsappMessage'));
+  const whatsappUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(t('contacts.form.whatsappMessage'))}`;
   const needsToday = formData.urgencia === 'hoje';
   const wantsPousadas = formData.assunto === 'pousadas';
+
+  const handleEmailChange = (event) => {
+    event.target.setCustomValidity('');
+    handleChange(event);
+  };
+
+  const handleFormSubmit = (event) => {
+    const emailField = event.currentTarget.elements.email;
+    const email = String(formData.email || '').trim();
+    const emailError = isEn
+      ? 'Please enter a valid email address.'
+      : 'Introduza um email válido.';
+    if (emailField) {
+      emailField.setCustomValidity(email && EMAIL_PATTERN.test(email) ? '' : emailError);
+    }
+    if (!event.currentTarget.checkValidity()) {
+      event.preventDefault();
+      event.currentTarget.reportValidity();
+      return;
+    }
+    handleSubmit(event);
+  };
 
   const contactSchema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "name": t('contacts.seoTitle'),
     "description": t('contacts.seoDescription'),
-    "url": `https://www.kindnesscare.pt${contactsPath}`,
+    "url": `${BASE_URL}${contactsPath}`,
     "mainEntity": {
       "@type": "LocalBusiness",
-      "name": "Kindness & Care",
-      "telephone": ["+351968844420", "+351933929761"],
-      "email": "geral@kindnesscare.pt",
+      "name": SITE_NAME,
+      "telephone": [PHONE_NUMBER, SECONDARY_PHONE_NUMBER],
+      "email": EMAIL,
       "areaServed": ["Braga", "Porto", "Viana do Castelo"]
     }
   };
@@ -85,7 +133,6 @@ function Contacts() {
       <MetaTags
         title={t('contacts.seoTitle')}
         description={t('contacts.seoDescription')}
-        url={contactsPath}
         schema={contactSchema}
       />
 
@@ -104,7 +151,7 @@ function Contacts() {
             <div className="contacts-direct">
               <p className="contacts-direct-label">{t('contacts.info.directTitle')}</p>
               <div className="contacts-direct-actions">
-                <a className="btn-primary" href="tel:+351968844420">
+                <a className="btn-primary" href={`tel:${PHONE_NUMBER}`}>
                   {t('contacts.info.callButton')}
                 </a>
                 <a
@@ -127,8 +174,8 @@ function Contacts() {
                 </div>
                 <div>
                   <h3>{t('contacts.methods.phone')}</h3>
-                  <p><a href="tel:+351968844420">+351 968 844 420</a></p>
-                  <p><a href="tel:+351933929761">+351 933 929 761</a></p>
+                  <p><a href={`tel:${PHONE_NUMBER}`}>{PHONE_DISPLAY}</a></p>
+                  <p><a href={`tel:${SECONDARY_PHONE_NUMBER}`}>{SECONDARY_PHONE_DISPLAY}</a></p>
                 </div>
               </div>
 
@@ -157,7 +204,7 @@ function Contacts() {
                 </div>
                 <div>
                   <h3>{t('contacts.methods.email')}</h3>
-                  <p><a href="mailto:geral@kindnesscare.pt">geral@kindnesscare.pt</a></p>
+                  <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
                 </div>
               </div>
 
@@ -178,7 +225,7 @@ function Contacts() {
 
           <div className="contacts-form-panel">
             <h2 className="page-block-title">{t('contacts.form.title')}</h2>
-            <form onSubmit={handleSubmit} className="page-form">
+            <form onSubmit={handleFormSubmit} className="page-form">
               <div className="honeypot-field" aria-hidden="true">
                 <label htmlFor="empresa">{t('contacts.form.honeypot')}</label>
                 <input
@@ -214,7 +261,7 @@ function Contacts() {
                     id="email"
                     name="email"
                     value={formData.email}
-                    onChange={handleChange}
+                    onChange={handleEmailChange}
                     required
                     aria-required="true"
                     autoComplete="email"
@@ -251,15 +298,9 @@ function Contacts() {
                     aria-required="true"
                   >
                     <option value="">{t('contacts.form.subjectPlaceholder')}</option>
-                    <option value="apoio-domiciliario">{t('contacts.form.subjects.homeCare')}</option>
-                    <option value="enfermagem">{t('contacts.form.subjects.nursing')}</option>
-                    <option value="medicina">{t('contacts.form.subjects.medical')}</option>
-                    <option value="cuidador">{t('contacts.form.subjects.caregiver')}</option>
-                    <option value="pos-parto">{t('contacts.form.subjects.postpartum')}</option>
-                    <option value="pousadas">{t('contacts.form.subjects.pousadas')}</option>
-                    <option value="longevidade">{t('contacts.form.subjects.longevity')}</option>
-                    <option value="academia">{t('contacts.form.subjects.academy')}</option>
-                    <option value="outro">{t('contacts.form.subjects.other')}</option>
+                    {SUBJECT_OPTIONS.map((option) => (
+                      <option key={option.value} value={option.value}>{t(option.labelKey)}</option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -276,7 +317,7 @@ function Contacts() {
                 <div className="contacts-urgency-notice" role="status">
                   <p>{t('contacts.form.urgencyNotice')}</p>
                   <div className="contacts-direct-actions">
-                    <a className="btn-primary" href="tel:+351968844420">
+                    <a className="btn-primary" href={`tel:${PHONE_NUMBER}`}>
                       {t('contacts.info.callButton')}
                     </a>
                     <a
@@ -316,21 +357,21 @@ function Contacts() {
                     />
                   </div>
 
-                  <label className="page-form-privacy" htmlFor="privacy">
-                    <input
-                      type="checkbox"
-                      id="privacy"
-                      name="privacy"
-                      checked={Boolean(formData.privacy)}
-                      onChange={handleChange}
-                      required
-                      aria-required="true"
-                    />
-                    <span>
-                      {t('contacts.form.privacy')}{' '}
-                      <Link to={privacyPath}>{t('footer.privacy')}</Link>
-                    </span>
-                  </label>
+                  <div className="page-form-privacy">
+                    <label className="page-form-privacy" htmlFor="privacy">
+                      <input
+                        type="checkbox"
+                        id="privacy"
+                        name="privacy"
+                        checked={Boolean(formData.privacy)}
+                        onChange={handleChange}
+                        required
+                        aria-required="true"
+                      />
+                      <span>{t('contacts.form.privacy')}</span>
+                    </label>
+                    <Link to={privacyPath}>{t('footer.privacy')}</Link>
+                  </div>
 
                   <div className="page-form-actions">
                     <button type="submit" className="btn-primary" disabled={isSubmitting}>

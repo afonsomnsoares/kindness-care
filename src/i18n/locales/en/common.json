@@ -168,14 +168,16 @@
         "University of Minho",
         "SNQTB Saúde",
         "IASFA",
-        "ACFAB"
+        "ACFAB",
+        "AFUM"
       ],
       "captions": [
         "Hospitality partnership at the Pousadas of Viana do Castelo, Porto and Santa Maria do Bouro.",
         "Spin-off of the University of Minho.",
         "Partner shown on the Kindness & Care website.",
         "Partner shown on the Kindness & Care website.",
-        "Partner shown on the Kindness & Care website."
+        "Partner shown on the Kindness & Care website.",
+        "Staff association of the University of Minho (AFUM)."
       ]
     },
     "contactSection": {
@@ -650,7 +652,7 @@
         "heading": "10. Cookies",
         "paragraphs": [
           "We use essential cookies for the website to work (for example, remembering your cookie choice).",
-          "If you accept the cookie banner, we also use Google Analytics to understand how the site is used (pages visited, device and aggregated browsing data). You can decline at any time; in that case we do not load analytics.",
+          "If you accept the cookie banner, we also use Google Analytics, Vercel Analytics and Vercel Speed Insights to understand how the site is used (pages visited, device and aggregated browsing data). These services are only loaded with your consent. You can decline at any time; in that case we do not load analytics.",
           "You can also configure your browser to block or alert you about cookies, but some website features may become unavailable."
         ]
       },

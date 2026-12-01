@@ -1,8 +1,17 @@
-import React, { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
+import React, { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+  useNavigate,
+  useLocation,
+  useNavigationType,
+} from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { languageFromPathname } from './i18n/language';
+import pagesConfig from './seo/pages.json';
 import './App.css';
 import TopBar from './components/TopBar';
 import NavigationBar from './components/NavigationBar';
@@ -12,6 +21,7 @@ import BackToTop from './components/BackToTop';
 import { ToastProvider } from './components/Toast';
 import GoogleAnalytics from './components/GoogleAnalytics';
 import SEO from './components/SEO';
+import ErrorBoundary from './components/ErrorBoundary';
 import Home from './pages/Home';
 const History = lazy(() => import('./pages/History'));
 const ValueProposal = lazy(() => import('./pages/ValueProposal'));
@@ -32,35 +42,75 @@ const KindnessAcademy = lazy(() => import('./pages/KindnessAcademy'));
 const KindnessExperiences = lazy(() => import('./pages/KindnessExperiences'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
+const COMPONENTS = {
+  Home,
+  History,
+  ValueProposal,
+  MissionValues,
+  HomeCare,
+  PousadasForm,
+  NursingRehabilitation,
+  MedicalAssistance,
+  CaregiverSupport,
+  PostpartumSupport,
+  Contacts,
+  Privacy,
+  Terms,
+  Testimonials,
+  KindnessCare,
+  KindnessLongevity,
+  KindnessAcademy,
+  KindnessExperiences,
+  NotFound,
+};
+
+const configuredPages = Array.isArray(pagesConfig.pages) ? pagesConfig.pages : [];
+const configuredRedirects = Array.isArray(pagesConfig.redirects) ? pagesConfig.redirects : [];
+
+const pageRoutes = configuredPages.flatMap((page) => {
+  const Component = COMPONENTS[page.component];
+  if (!Component) return [];
+  return [page.pt, page.en]
+    .filter((path) => typeof path === 'string' && path.length > 0)
+    .map((path) => <Route key={path} path={path} element={<Component />} />);
+});
+
+const redirectRoutes = configuredRedirects.map(({ from, to }) => (
+  <Route key={from} path={from} element={<Navigate to={to} replace />} />
+));
+
 function LanguageFromPath() {
   const { i18n } = useTranslation();
   const { pathname } = useLocation();
-  useEffect(() => {
+  const navigationType = useNavigationType();
+  const previousPathRef = useRef(pathname);
+
+  useLayoutEffect(() => {
     const lang = languageFromPathname(pathname);
     if (!i18n.language?.startsWith(lang)) {
       i18n.changeLanguage(lang);
     }
-    const main = document.getElementById('conteudo');
-    if (main) {
-      main.tabIndex = -1;
-      main.focus({ preventScroll: true });
+
+    // O foco é uma resposta a navegações client-side (PUSH/REPLACE): não
+    // roubar o foco na montagem inicial, que chega como POP. A comparação
+    // do pathname protege também contra o re-run do StrictMode.
+    if (navigationType !== 'POP' && previousPathRef.current !== pathname) {
+      previousPathRef.current = pathname;
+      const main = document.getElementById('conteudo');
+      if (main) {
+        main.tabIndex = -1;
+        main.focus({ preventScroll: true });
+      }
     }
-  }, [pathname, i18n]);
+  }, [pathname, i18n, navigationType]);
+
   return null;
 }
 
 function Loading() {
   const { t } = useTranslation();
   return (
-    <div style={{
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      minHeight: '50vh',
-      background: '#ffffff',
-      color: '#094352',
-      fontSize: '1.2rem'
-    }} role="status">
+    <div className="app-loading" role="status">
       {t('loading')}
     </div>
   );
@@ -81,6 +131,9 @@ function isSafeInternalPath(value) {
   return true;
 }
 
+const RELOAD_COOLDOWN_MS = 30_000;
+const RELOAD_TIMESTAMP_KEY = 'kc-chunk-reloaded-at';
+
 function SpaRecovery() {
   const navigate = useNavigate();
 
@@ -91,8 +144,12 @@ function SpaRecovery() {
       const here = `${window.location.pathname}${window.location.search}${window.location.hash}`;
       if (!isSafeInternalPath(here)) return;
       try {
-        if (sessionStorage.getItem('kc-chunk-reloaded') === here) return;
-        sessionStorage.setItem('kc-chunk-reloaded', here);
+        const lastReload = Number(sessionStorage.getItem(RELOAD_TIMESTAMP_KEY) || 0);
+        // Uma janela temporal evita recarregar em loop quando o chunk continua
+        // indisponível; o ErrorBoundary oferece "Tentar novamente" ao utilizador.
+        if (Number.isFinite(lastReload) && Date.now() - lastReload < RELOAD_COOLDOWN_MS) return;
+        sessionStorage.removeItem('kc-chunk-reloaded');
+        sessionStorage.setItem(RELOAD_TIMESTAMP_KEY, String(Date.now()));
         if (here !== '/') sessionStorage.setItem('kc-spa-path', here);
       } catch (e) {
         return;
@@ -147,51 +204,13 @@ function App() {
             <NavigationBar />
             <main id="conteudo" className="main-content">
               <Suspense fallback={<Loading />}>
-                <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/en" element={<Home />} />
-                <Route path="/historia" element={<History />} />
-                <Route path="/en/history" element={<History />} />
-                <Route path="/proposta-de-valor" element={<ValueProposal />} />
-                <Route path="/en/value-proposal" element={<ValueProposal />} />
-                <Route path="/missao-objetivos-valores" element={<MissionValues />} />
-                <Route path="/en/mission-objectives-values" element={<MissionValues />} />
-                <Route path="/kindness-care" element={<KindnessCare />} />
-                <Route path="/en/kindness-care" element={<KindnessCare />} />
-                <Route path="/kindness-longevity" element={<KindnessLongevity />} />
-                <Route path="/en/kindness-longevity" element={<KindnessLongevity />} />
-                <Route path="/kindness-academy" element={<KindnessAcademy />} />
-                <Route path="/en/kindness-academy" element={<KindnessAcademy />} />
-                <Route path="/kindness-experiences" element={<KindnessExperiences />} />
-                <Route path="/en/kindness-experiences" element={<KindnessExperiences />} />
-                <Route path="/apoio-domiciliario" element={<HomeCare />} />
-                <Route path="/en/home-care" element={<HomeCare />} />
-                <Route path="/pousadas-portugal" element={<PousadasForm />} />
-                <Route path="/en/pousadas-portugal" element={<PousadasForm />} />
-                <Route path="/enfermagem-reabilitacao" element={<NursingRehabilitation />} />
-                <Route path="/en/nursing-rehabilitation" element={<NursingRehabilitation />} />
-                <Route path="/assistencia-medica" element={<MedicalAssistance />} />
-                <Route path="/en/medical-assistance" element={<MedicalAssistance />} />
-                <Route path="/apoio-cuidador-familia" element={<CaregiverSupport />} />
-                <Route path="/en/caregiver-support" element={<CaregiverSupport />} />
-                <Route path="/apoio-pos-parto" element={<PostpartumSupport />} />
-                <Route path="/en/postpartum-support" element={<PostpartumSupport />} />
-                <Route path="/contactos" element={<Contacts />} />
-                <Route path="/en/contacts" element={<Contacts />} />
-                <Route path="/turismo-saude-bem-estar" element={<Navigate to="/pousadas-portugal" replace />} />
-                <Route path="/en/health-tourism" element={<Navigate to="/en/pousadas-portugal" replace />} />
-                <Route path="/privacidade" element={<Privacy />} />
-                <Route path="/termos" element={<Terms />} />
-                <Route path="/en/privacy" element={<Privacy />} />
-                <Route path="/en/terms" element={<Terms />} />
-                <Route path="/testemunhos" element={<Testimonials />} />
-                <Route path="/en/testimonials" element={<Testimonials />} />
-                <Route path="/perguntas-frequentes" element={<Navigate to="/" replace />} />
-                <Route path="/en/faq" element={<Navigate to="/en" replace />} />
-                <Route path="/testumunhos" element={<Navigate to="/testemunhos" replace />} />
-                <Route path="/en/testumunhos" element={<Navigate to="/en/testimonials" replace />} />
-                <Route path="*" element={<NotFound />} />
-                </Routes>
+                <ErrorBoundary>
+                  <Routes>
+                    {pageRoutes}
+                    {redirectRoutes}
+                    <Route path="*" element={<NotFound />} />
+                  </Routes>
+                </ErrorBoundary>
               </Suspense>
             </main>
             <CookieConsent />

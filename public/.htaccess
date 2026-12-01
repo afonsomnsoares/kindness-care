@@ -9,6 +9,8 @@
   RewriteEngine On
   RewriteBase /
 
+  RewriteRule ^turismo-saude-bem-estar/?$ /pousadas-portugal [R=301,L]
+  RewriteRule ^en/health-tourism/?$ /en/pousadas-portugal [R=301,L]
   RewriteRule ^perguntas-frequentes/?$ / [R=301,L]
   RewriteRule ^en/faq/?$ /en [R=301,L]
   RewriteRule ^testumunhos/?$ /testemunhos [R=301,L]
@@ -34,8 +36,9 @@
 
 ErrorDocument 404 /404.html
 
-# Security / SEO helpers
+# Security / SEO helpers (CSP mirrors vercel.json: analytics + Vercel allowed)
 <IfModule mod_headers.c>
+  Header set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com https://*.vercel.app https://www.kindnesscare.pt/_vercel/ https://*.vercel.app/_vercel/; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://va.vercel-scripts.com https://*.vercel.app https://vitals.vercel-insights.com https://www.kindnesscare.pt/_vercel/ https://*.vercel.app/_vercel/; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://flagcdn.com https://va.vercel-scripts.com https://www.kindnesscare.pt/_vercel/ https://*.vercel.app/_vercel/; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-src 'self' https://www.googletagmanager.com; worker-src 'self' blob:; form-action 'self'"
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>

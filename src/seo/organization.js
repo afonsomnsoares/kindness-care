@@ -1,7 +1,17 @@
-export const BASE_URL = 'https://www.kindnesscare.pt';
+export const DOMAIN = 'www.kindnesscare.pt';
+export const BASE_URL = `https://${DOMAIN}`;
 export const SITE_NAME = 'Kindness & Care';
 export const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.jpg`;
 export const LOGO_URL = `${BASE_URL}/logo.jpg`;
+export const INSTAGRAM_URL = `https://www.instagram.com/${DOMAIN}`;
+
+export const PHONE_NUMBER = '+351968844420';
+export const PHONE_DISPLAY = '+351 968 844 420';
+export const SECONDARY_PHONE_NUMBER = '+351933929761';
+export const SECONDARY_PHONE_DISPLAY = '+351 933 929 761';
+export const EMAIL = 'geral@kindnesscare.pt';
+export const WHATSAPP_NUMBER = '351968844420';
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 const ALL_WEEK = [
   'Monday',
@@ -34,12 +44,12 @@ export function getOrganizationSchema(lang = 'pt') {
       ? 'Home care, longevity, training and support during stays in Braga, Porto and Viana do Castelo. University of Minho spin-off. Phone line available 24 hours. Visits by appointment.'
       : 'Cuidados em casa, longevidade, formação e apoio em estadias em Braga, Porto e Viana do Castelo. Spin-off da Universidade do Minho. Linha telefónica 24 horas. Visitas mediante marcação.',
     url: BASE_URL,
-    telephone: '+351968844420',
-    email: 'geral@kindnesscare.pt',
+    telephone: PHONE_NUMBER,
+    email: EMAIL,
     contactPoint: [
       {
         '@type': 'ContactPoint',
-        telephone: '+351968844420',
+        telephone: PHONE_NUMBER,
         contactType: 'customer service',
         availableLanguage: ['Portuguese', 'English'],
         hoursAvailable: alwaysOpenHours(),
@@ -47,7 +57,7 @@ export function getOrganizationSchema(lang = 'pt') {
       },
       {
         '@type': 'ContactPoint',
-        telephone: '+351933929761',
+        telephone: SECONDARY_PHONE_NUMBER,
         contactType: 'customer service',
         availableLanguage: ['Portuguese', 'English'],
       },
@@ -70,7 +80,7 @@ export function getOrganizationSchema(lang = 'pt') {
       { '@type': 'City', name: 'Viana do Castelo' },
     ],
     openingHoursSpecification: alwaysOpenHours(),
-    sameAs: ['https://www.instagram.com/kindnesscare.pt'],
+    sameAs: [INSTAGRAM_URL],
   };
 }
 
@@ -100,7 +110,7 @@ export function getServiceSchema({ name, description, cities, lang = 'pt' }) {
       serviceUrl: BASE_URL,
       servicePhone: {
         '@type': 'ContactPoint',
-        telephone: '+351968844420',
+        telephone: PHONE_NUMBER,
         contactType: 'customer service',
         availableLanguage: ['Portuguese', 'English'],
       },

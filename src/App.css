@@ -11,6 +11,16 @@
   background: #ffffff;
 }
 
+.app-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  background: #ffffff;
+  color: #094352;
+  font-size: 1.2rem;
+}
+
 .logo-main,
 .footer-logo {
   font-family: var(--font-display);

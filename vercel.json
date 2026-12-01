@@ -1,7 +1,32 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "build",
-  "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/turismo-saude-bem-estar", "destination": "/pousadas-portugal", "permanent": true },
+    { "source": "/en/health-tourism", "destination": "/en/pousadas-portugal", "permanent": true },
+    { "source": "/perguntas-frequentes", "destination": "/", "permanent": true },
+    { "source": "/en/faq", "destination": "/en", "permanent": true },
+    { "source": "/testumunhos", "destination": "/testemunhos", "permanent": true },
+    { "source": "/en/testumunhos", "destination": "/en/testimonials", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com https://*.vercel.app https://www.kindnesscare.pt/_vercel/ https://*.vercel.app/_vercel/; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://va.vercel-scripts.com https://*.vercel.app https://vitals.vercel-insights.com https://www.kindnesscare.pt/_vercel/ https://*.vercel.app/_vercel/; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://flagcdn.com https://va.vercel-scripts.com https://www.kindnesscare.pt/_vercel/ https://*.vercel.app/_vercel/; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-src 'self' https://www.googletagmanager.com; worker-src 'self' blob:; form-action 'self'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
   ]
 }

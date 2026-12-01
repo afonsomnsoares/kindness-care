@@ -7,7 +7,7 @@ import PageHero from '../components/PageHero';
 import useContactForm from '../hooks/useContactForm';
 import PhoneCountryInput from '../components/PhoneCountryInput';
 import { findCountryByCode } from '../data/countryDialCodes';
-import { whatsAppHref } from '../utils/whatsapp';
+import { BASE_URL, PHONE_NUMBER, SITE_NAME, WHATSAPP_URL } from '../seo/organization';
 import './PousadasForm.css';
 
 const INITIAL_DATA = {
@@ -55,7 +55,6 @@ function buildPayload(formData) {
 
 function PousadasForm() {
   const { t } = useTranslation();
-  const pousadasPath = useLocalizedPath('pousadas');
   const privacyPath = useLocalizedPath('privacy');
   const {
     formData,
@@ -72,7 +71,7 @@ function PousadasForm() {
     errorKey: 'healthTourism.form.errorToast',
   });
 
-  const whatsappUrl = whatsAppHref(t('healthTourism.form.whatsappMessage'));
+  const whatsappUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(t('healthTourism.form.whatsappMessage'))}`;
 
   const pousadasSchema = {
     "@context": "https://schema.org",
@@ -81,8 +80,8 @@ function PousadasForm() {
     "description": t('healthTourism.seoDescription'),
     "provider": {
       "@type": "LocalBusiness",
-      "name": "Kindness & Care",
-      "url": "https://www.kindnesscare.pt"
+      "name": SITE_NAME,
+      "url": BASE_URL
     },
     "serviceType": t('healthTourism.seoTitle'),
     "areaServed": [
@@ -102,6 +101,11 @@ function PousadasForm() {
 
   const handlePhoneChange = (event) => {
     const value = event.target.value;
+    // O utilizador pode apagar tudo: não reinjetar o indicativo do país.
+    if (!value.trim()) {
+      setFormData((prev) => ({ ...prev, contactoTelefonico: '' }));
+      return;
+    }
     const currentPais = findCountryByCode(formData.pais);
     if (!currentPais) {
       setFormData((prev) => ({ ...prev, contactoTelefonico: value }));
@@ -142,7 +146,6 @@ function PousadasForm() {
       <MetaTags
         title={t('healthTourism.seoTitle')}
         description={t('healthTourism.seoDescription')}
-        url={pousadasPath}
         schema={pousadasSchema}
       />
 
@@ -168,7 +171,7 @@ function PousadasForm() {
             <div className="pousadas-direct">
               <p className="pousadas-direct-label">{t('healthTourism.form.directTitle')}</p>
               <div className="pousadas-direct-actions">
-                <a className="btn-primary" href="tel:+351968844420">
+                <a className="btn-primary" href={`tel:${PHONE_NUMBER}`}>
                   {t('healthTourism.form.callButton')}
                 </a>
                 <a
@@ -316,20 +319,21 @@ function PousadasForm() {
                 />
               </div>
 
-              <label className="page-form-privacy">
-                <input
-                  type="checkbox"
-                  name="privacy"
-                  checked={Boolean(formData.privacy)}
-                  onChange={handleChange}
-                  required
-                  aria-required="true"
-                />
-                <span>
-                  {t('healthTourism.form.privacyLabel')}{' '}
-                  <Link to={privacyPath}>{t('healthTourism.form.privacyLink')}</Link>
-                </span>
-              </label>
+              <div className="page-form-privacy">
+                <label className="page-form-privacy" htmlFor="privacy">
+                  <input
+                    type="checkbox"
+                    id="privacy"
+                    name="privacy"
+                    checked={Boolean(formData.privacy)}
+                    onChange={handleChange}
+                    required
+                    aria-required="true"
+                  />
+                  <span>{t('healthTourism.form.privacyLabel')}</span>
+                </label>
+                <Link to={privacyPath}>{t('healthTourism.form.privacyLink')}</Link>
+              </div>
 
               <div className="page-form-actions">
                 <button
