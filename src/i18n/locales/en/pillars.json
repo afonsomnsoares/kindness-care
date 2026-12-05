@@ -1,12 +1,12 @@
 {
   "pillars": {
     "section": {
-      "title": "Four Pillars. One mission",
-      "subtitle": "One brand. Four dimensions of Care",
+      "title": "Five Pillars. One mission",
+      "subtitle": "One brand. Five dimensions of Care",
       "explore": "Explore",
       "audienceEyebrow": "Who it is for",
       "audienceTitle": "This pillar is for you if…",
-      "closing": "Kindness Care cares. Kindness Longevity prevents. Kindness Academy trains, and Kindness Experiences takes care into new experiences. The four pillars have distinct roles, and they all fulfil the same mission: bringing more humanity to the way we live and care."
+      "closing": "Kindness Care cares. Kindness Longevity prevents. Kindness Academy trains, Kindness Experiences takes care into new experiences, and Kindness Community brings generations together through volunteering. The five pillars have distinct roles, and they all fulfil the same mission: bringing more humanity to the way we live and care."
     },
     "items": {
       "care": {
@@ -24,6 +24,10 @@
       "experiences": {
         "title": "Kindness Experiences",
         "text": "Travel and enjoy with peace of mind, with health support when needed."
+      },
+      "community": {
+        "title": "Kindness Community",
+        "text": "Bringing people closer. Creating bonds. Transforming lives through volunteering."
       }
     },
     "care": {
@@ -245,6 +249,28 @@
       "cta": "Request support at a Pousada",
       "areasTitle": "What a stay with care includes",
       "audience": "For guests and families who need health support or accompaniment during a stay — especially at Pousadas de Portugal — and want to travel with more safety and peace of mind."
+    },
+    "community": {
+      "seoTitle": "Volunteering across generations",
+      "seoDescription": "Kindness Community promotes volunteering across generations: visits, conversation and company that bring people together and ease loneliness.",
+      "hero": {
+        "title": "Kindness Community",
+        "subtitle": "Bringing people closer. Creating bonds. Transforming lives through volunteering."
+      },
+      "intro": [
+        "We believe that caring is also about being present, listening, sharing and creating relationships that make a difference.",
+        "Kindness Community was born from the wish to promote a culture of closeness, solidarity and sharing between generations, through volunteering that brings people together and counters loneliness and social isolation.",
+        "We offer volunteering opportunities for young people and adults who want to give some of their time to keep our clients company, through visits, conversations, shared moments, walks and small everyday activities.",
+        "Always in keeping with each client's wishes and availability, we seek to create genuine human relationships, built on respect, trust and reciprocity.",
+        "Because we believe volunteering transforms both sides: those who receive feel accompanied and valued; those who give their time discover new experiences, learn from other generations and understand what it really means to make a difference.",
+        "At Kindness, we believe humanity is built through small gestures. And that, often, a visit, a conversation or a smile can change an entire day."
+      ],
+      "closing": [
+        "Kindness Community. Because caring is also about creating a bond."
+      ],
+      "imageAlt": "Two young adults talking with an older person in a living room",
+      "cta": "I want to volunteer",
+      "areasTitle": ""
     }
   }
 }

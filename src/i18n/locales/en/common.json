@@ -67,7 +67,7 @@
     "rights": "All rights reserved.",
     "privacy": "Privacy Policy",
     "terms": "Terms and Conditions",
-    "pillars": "The four pillars",
+    "pillars": "The five pillars",
     "cookies": "Cookie settings",
     "identity": "Kindness & Care · geral@kindnesscare.pt · Braga, Porto and Viana do Castelo"
   },
@@ -163,22 +163,22 @@
     "partners": {
       "title": "Our Partners",
       "subtitle": "Collaborations that strengthen our mission",
-      "names": [
-        "Pousadas de Portugal",
-        "University of Minho",
-        "SNQTB Saúde",
-        "IASFA",
-        "ACFAB",
-        "AFUM"
-      ],
-      "captions": [
-        "Hospitality partnership at the Pousadas of Viana do Castelo, Porto and Santa Maria do Bouro.",
-        "Spin-off of the University of Minho.",
-        "Partner shown on the Kindness & Care website.",
-        "Partner shown on the Kindness & Care website.",
-        "Partner shown on the Kindness & Care website.",
-        "Staff association of the University of Minho (AFUM)."
-      ]
+      "names": {
+        "protocol": "Casa do Professor protocol: -10% on home care services",
+        "snqtb": "SNQTB Saúde",
+        "iasfa": "IASFA",
+        "acfab": "ACFAB — Family Caregivers and Friends Association of Braga",
+        "afum": "AFUM — University of Minho Staff Association",
+        "pousadas": "Pousadas de Portugal"
+      },
+      "captions": {
+        "protocol": "Protocol with Casa do Professor: -10% on home care services.",
+        "snqtb": "Partner shown on the Kindness & Care website.",
+        "iasfa": "Partner shown on the Kindness & Care website.",
+        "acfab": "Family Caregivers and Friends Association of Braga.",
+        "afum": "Staff association of the University of Minho (AFUM).",
+        "pousadas": "Hospitality partnership at the Pousadas of Viana do Castelo, Porto and Santa Maria do Bouro."
+      }
     },
     "contactSection": {
       "title": "Talk to us",
@@ -487,7 +487,8 @@
         "pousadas": "Pousadas de Portugal",
         "other": "Other",
         "longevity": "Kindness Longevity",
-        "academy": "Kindness Academy"
+        "academy": "Kindness Academy",
+        "community": "Kindness Community"
       },
       "messageLabel": "Message",
       "messagePlaceholder": "Tell us how we can help...",

@@ -39,6 +39,7 @@ function Footer() {
               <li><Link to={r.longevity}>{t('pillars.items.longevity.title')}</Link></li>
               <li><Link to={r.academy}>{t('pillars.items.academy.title')}</Link></li>
               <li><Link to={r.experiences}>{t('pillars.items.experiences.title')}</Link></li>
+              <li><Link to={r.community}>{t('pillars.items.community.title')}</Link></li>
               <li><Link to={r.pousadas}>{t('nav.pousadasPortugal')}</Link></li>
             </ul>
           </div>

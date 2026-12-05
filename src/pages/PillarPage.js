@@ -8,6 +8,12 @@ import { MetaTags } from '../components/MetaTags';
 import PageHero from '../components/PageHero';
 import './PillarPage.css';
 
+const CONTACT_SUBJECT = {
+  longevity: 'longevidade',
+  academy: 'academia',
+  community: 'comunidade',
+};
+
 function PillarPage({ pillarKey, image, imageAlt }) {
   const { t } = useTranslation();
   const { pathname } = useLocation();
@@ -42,7 +48,7 @@ function PillarPage({ pillarKey, image, imageAlt }) {
         <div
           className={`page-shell page-split pillar-page-split${
             pillarKey === 'experiences' || pillarKey === 'academy' ? ' pillar-page-split-wide' : ''
-          }`}
+          }${pillarKey === 'community' ? ' pillar-page-split-community' : ''}`}
         >
           <div className="page-prose">
             {introList.map((paragraph) => (
@@ -93,9 +99,13 @@ function PillarPage({ pillarKey, image, imageAlt }) {
 
       {closingList.length > 0 && (
         <section className="page-section page-section-muted">
-          <div className="page-shell page-shell-narrow page-prose pillar-closing">
+          <div className={`page-shell page-shell-narrow page-prose pillar-closing${
+            pillarKey === 'community' ? ' pillar-closing-emphasis' : ''
+          }`}>
             {closingList.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}>
+                {pillarKey === 'community' ? <strong>{paragraph}</strong> : paragraph}
+              </p>
             ))}
             <div className="page-cta">
               {pillarKey === 'experiences' ? (
@@ -105,7 +115,7 @@ function PillarPage({ pillarKey, image, imageAlt }) {
               ) : (
                 <Link
                   className="btn-primary"
-                  to={`${contactsPath}?assunto=${pillarKey === 'longevity' ? 'longevidade' : pillarKey === 'academy' ? 'academia' : 'outro'}`}
+                  to={`${contactsPath}?assunto=${CONTACT_SUBJECT[pillarKey] || 'outro'}`}
                 >
                   {t(`${base}.cta`)}
                 </Link>

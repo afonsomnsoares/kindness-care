@@ -9,15 +9,16 @@ import './Home.css';
 import heroImage from '../images/home-hero.webp';
 import sobreNos1 from '../images/about-us-primary.webp';
 import sobreNos2 from '../images/about-us-secondary.webp';
-import parceiro2 from '../images/partner-universidade-do-minho.webp';
-import parceiro3 from '../images/partner-snqtb-saude.webp';
-import parceiro4 from '../images/partner-iasfa.webp';
-import parceiro5 from '../images/partner-acfab.webp';
-import parceiro6 from '../images/partner-afum.webp';
+import partnerProtocolBanner from '../images/partner-universidade-do-minho.webp';
+import partnerSnqtb from '../images/partner-snqtb-saude.webp';
+import partnerIasfa from '../images/partner-iasfa.webp';
+import partnerAcfab from '../images/partner-acfab.webp';
+import partnerAfum from '../images/partner-afum.webp';
 import pillarCare from '../images/kindness-care.webp';
 import pillarLongevity from '../images/kindness-longevity.webp';
 import pillarAcademy from '../images/kindness-academy.webp';
 import pillarExperiences from '../images/kindness-experiences.webp';
+import pillarCommunity from '../images/kindness-community.webp';
 
 function Home() {
   const { t } = useTranslation();
@@ -29,6 +30,7 @@ function Home() {
   const longevityPath = useLocalizedPath('longevity');
   const academyPath = useLocalizedPath('academy');
   const experiencesPath = useLocalizedPath('experiences');
+  const communityPath = useLocalizedPath('community');
   const lang = languageFromPathname(pathname);
 
   const pillars = [
@@ -60,6 +62,13 @@ function Home() {
       image: pillarExperiences,
       path: experiencesPath,
     },
+    {
+      id: 'community',
+      titleKey: 'pillars.items.community.title',
+      textKey: 'pillars.items.community.text',
+      image: pillarCommunity,
+      path: communityPath,
+    },
   ];
 
   const handleWhatsAppClick = () => {
@@ -69,11 +78,15 @@ function Home() {
   };
 
   const parceiros = [
-    { id: 1, nome: t('home.partners.names.1'), imagem: parceiro2 },
-    { id: 2, nome: t('home.partners.names.2'), imagem: parceiro3 },
-    { id: 3, nome: t('home.partners.names.3'), imagem: parceiro4 },
-    { id: 4, nome: t('home.partners.names.4'), imagem: parceiro5 },
-    { id: 5, nome: t('home.partners.names.5'), imagem: parceiro6 },
+    {
+      id: 'protocolo',
+      nome: t('home.partners.names.protocol'),
+      imagem: partnerProtocolBanner,
+    },
+    { id: 'snqtb', nome: t('home.partners.names.snqtb'), imagem: partnerSnqtb },
+    { id: 'iasfa', nome: t('home.partners.names.iasfa'), imagem: partnerIasfa },
+    { id: 'acfab', nome: t('home.partners.names.acfab'), imagem: partnerAcfab },
+    { id: 'afum', nome: t('home.partners.names.afum'), imagem: partnerAfum },
   ];
 
   const aboutParagraphs = t('home.about.paragraphs', { returnObjects: true });
@@ -173,10 +186,10 @@ function Home() {
         </div>
       </section>
 
-      <section className="partners-section">
+      <section className="partners-section" aria-labelledby="partners-title">
         <div className="home-shell">
           <div className="section-intro">
-            <h2>{t('home.partners.title')}</h2>
+            <h2 id="partners-title">{t('home.partners.title')}</h2>
             <p>{t('home.partners.subtitle')}</p>
           </div>
           <div className="partners-grid">

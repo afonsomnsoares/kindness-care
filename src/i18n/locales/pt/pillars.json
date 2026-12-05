@@ -1,12 +1,12 @@
 {
   "pillars": {
     "section": {
-      "title": "Quatro Pilares. Uma só missão",
-      "subtitle": "Uma marca. Quatro dimensões de Cuidado",
+      "title": "Cinco Pilares. Uma só missão",
+      "subtitle": "Uma marca. Cinco dimensões de Cuidado",
       "explore": "Explorar",
       "audienceEyebrow": "Para quem",
       "audienceTitle": "Este pilar é para si se…",
-      "closing": "A Kindness Care cuida. A Kindness Longevity previne. A Kindness Academy capacita e a Kindness Experiences leva o cuidado a novas experiências. Os quatro pilares têm funções distintas, mas todos concretizam a mesma missão: levar mais humanidade à forma como vivemos e cuidamos."
+      "closing": "A Kindness Care cuida. A Kindness Longevity previne. A Kindness Academy capacita, a Kindness Experiences leva o cuidado a novas experiências e a Kindness Community aproxima gerações através do voluntariado. Os cinco pilares têm funções distintas, mas todos concretizam a mesma missão: levar mais humanidade à forma como vivemos e cuidamos."
     },
     "items": {
       "care": {
@@ -24,6 +24,10 @@
       "experiences": {
         "title": "Kindness Experiences",
         "text": "Viajar e desfrutar com tranquilidade, com apoio de saúde quando é preciso."
+      },
+      "community": {
+        "title": "Kindness Community",
+        "text": "Aproximar pessoas. Criar laços. Transformar vidas através do voluntariado"
       }
     },
     "care": {
@@ -245,6 +249,28 @@
       "cta": "Pedir apoio numa Pousada",
       "areasTitle": "O que a estadia com cuidados inclui",
       "audience": "Para hóspedes e famílias que precisam de apoio de saúde ou acompanhamento durante uma estadia — em especial nas Pousadas de Portugal — e querem viajar com mais segurança e tranquilidade."
+    },
+    "community": {
+      "seoTitle": "Voluntariado entre gerações",
+      "seoDescription": "A Kindness Community promove voluntariado entre gerações: visitas, conversas e companhia que aproximam pessoas e combatem a solidão.",
+      "hero": {
+        "title": "Kindness Community",
+        "subtitle": "Aproximar pessoas. Criar laços. Transformar vidas através do voluntariado"
+      },
+      "intro": [
+        "Acreditamos que cuidar também é estar presente, ouvir, partilhar e criar relações que fazem a diferença.",
+        "A Kindness Community nasce da vontade de promover uma cultura de proximidade, solidariedade e partilha entre gerações, através de iniciativas de voluntariado que aproximam pessoas e combatem a solidão e o isolamento social.",
+        "Promovemos oportunidades de voluntariado para jovens e adultos que desejam dedicar parte do seu tempo a fazer companhia aos nossos clientes, através de visitas, conversas, momentos de partilha, passeios e pequenas atividades do quotidiano.",
+        "Sempre de acordo com a vontade e disponibilidade dos clientes, procuramos criar relações humanas genuínas, assentes no respeito, na confiança e na reciprocidade.",
+        "Porque acreditamos que o voluntariado transforma os dois lados: quem recebe sente-se acompanhado e valorizado; quem oferece o seu tempo descobre novas experiências, aprende com outras gerações e percebe o verdadeiro significado de fazer a diferença.",
+        "Na Kindness, acreditamos que a humanidade se constrói através de pequenos gestos. E que, muitas vezes, uma visita, uma conversa ou um sorriso podem mudar um dia inteiro."
+      ],
+      "closing": [
+        "Kindness Community. Porque cuidar também é criar laço"
+      ],
+      "imageAlt": "Dois jovens em conversa com uma pessoa idosa, na sala de casa",
+      "cta": "Quero ser voluntário",
+      "areasTitle": ""
     }
   }
 }

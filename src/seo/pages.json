@@ -84,6 +84,16 @@
       "priority": "0.8"
     },
     {
+      "key": "community",
+      "pillar": "community",
+      "component": "KindnessCommunity",
+      "pt": "/kindness-community",
+      "en": "/en/kindness-community",
+      "lastmod": "2026-12-04",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
       "key": "homeCare",
       "i18nKey": "homeCare",
       "component": "HomeCare",

@@ -37,6 +37,7 @@ const SUBJECT_OPTIONS = [
   { value: 'pousadas', labelKey: 'contacts.form.subjects.pousadas' },
   { value: 'longevidade', labelKey: 'contacts.form.subjects.longevity' },
   { value: 'academia', labelKey: 'contacts.form.subjects.academy' },
+  { value: 'comunidade', labelKey: 'contacts.form.subjects.community' },
   { value: 'outro', labelKey: 'contacts.form.subjects.other' },
 ];
 const SUBJECT_VALUES = new Set(SUBJECT_OPTIONS.map((option) => option.value));

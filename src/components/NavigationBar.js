@@ -37,6 +37,7 @@ function NavigationBar() {
     { id: 'longevity', label: t('pillars.items.longevity.title'), path: r.longevity },
     { id: 'academy', label: t('pillars.items.academy.title'), path: r.academy },
     { id: 'experiences', label: t('pillars.items.experiences.title'), path: r.experiences },
+    { id: 'community', label: t('pillars.items.community.title'), path: r.community },
     {
       id: 'brand',
       label: t('nav.brand'),

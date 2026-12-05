@@ -40,6 +40,7 @@ const KindnessCare = lazy(() => import('./pages/KindnessCare'));
 const KindnessLongevity = lazy(() => import('./pages/KindnessLongevity'));
 const KindnessAcademy = lazy(() => import('./pages/KindnessAcademy'));
 const KindnessExperiences = lazy(() => import('./pages/KindnessExperiences'));
+const KindnessCommunity = lazy(() => import('./pages/KindnessCommunity'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 const COMPONENTS = {
@@ -61,6 +62,7 @@ const COMPONENTS = {
   KindnessLongevity,
   KindnessAcademy,
   KindnessExperiences,
+  KindnessCommunity,
   NotFound,
 };
 

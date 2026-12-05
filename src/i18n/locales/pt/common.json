@@ -67,7 +67,7 @@
     "rights": "Todos os direitos reservados.",
     "privacy": "Política de Privacidade",
     "terms": "Termos e Condições",
-    "pillars": "Os quatro pilares",
+    "pillars": "Os cinco pilares",
     "cookies": "Definições de cookies",
     "identity": "Kindness & Care · geral@kindnesscare.pt · Braga, Porto e Viana do Castelo"
   },
@@ -163,22 +163,22 @@
     "partners": {
       "title": "Os Nossos Parceiros",
       "subtitle": "Colaborações que fortalecem a nossa missão",
-      "names": [
-        "Pousadas de Portugal",
-        "Universidade do Minho",
-        "SNQTB Saúde",
-        "IASFA",
-        "ACFAB",
-        "AFUM"
-      ],
-      "captions": [
-        "Parceria de hospitalidade nas Pousadas de Viana do Castelo, Porto e Santa Maria do Bouro.",
-        "Spin-off da Universidade do Minho.",
-        "Parceiro apresentado no site da Kindness & Care.",
-        "Parceiro apresentado no site da Kindness & Care.",
-        "Parceiro apresentado no site da Kindness & Care.",
-        "Associação de Funcionários da Universidade do Minho."
-      ]
+      "names": {
+        "protocol": "Protocolo Casa do Professor: -10% em serviços de apoio domiciliário",
+        "snqtb": "SNQTB Saúde",
+        "iasfa": "IASFA",
+        "acfab": "ACFAB — Associação de Cuidadores Familiares e Amigos de Braga",
+        "afum": "AFUM — Associação de Funcionários da Universidade do Minho",
+        "pousadas": "Pousadas de Portugal"
+      },
+      "captions": {
+        "protocol": "Protocolo com a Casa do Professor: -10% em serviços de apoio domiciliário.",
+        "snqtb": "Parceiro apresentado no site da Kindness & Care.",
+        "iasfa": "Parceiro apresentado no site da Kindness & Care.",
+        "acfab": "Associação de Cuidadores Familiares e Amigos de Braga.",
+        "afum": "Associação de Funcionários da Universidade do Minho.",
+        "pousadas": "Parceria de hospitalidade nas Pousadas de Viana do Castelo, Porto e Santa Maria do Bouro."
+      }
     },
     "contactSection": {
       "title": "Fale connosco",
@@ -487,7 +487,8 @@
         "pousadas": "Pousadas de Portugal",
         "other": "Outro",
         "longevity": "Kindness Longevity",
-        "academy": "Kindness Academy"
+        "academy": "Kindness Academy",
+        "community": "Kindness Community"
       },
       "messageLabel": "Mensagem",
       "messagePlaceholder": "Descreva como podemos ajudá-lo...",

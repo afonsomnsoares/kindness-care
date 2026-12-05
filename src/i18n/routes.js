@@ -11,6 +11,7 @@ const ROUTE_KEYS = [
   'longevity',
   'academy',
   'experiences',
+  'community',
   'homeCare',
   'nursing',
   'medical',

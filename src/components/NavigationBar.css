@@ -433,43 +433,33 @@
   vertical-align: middle;
 }
 
-/* MEDIA QUERIES PARA RESPONSIVIDADE */
-@media (max-width: 1100px) {
-  .nav-link {
-    font-size: 12px;
-    padding: 0 12px;
-  }
-  
-  .nav-button {
-    padding: 8px 16px;
-    font-size: 12px;
-  }
-}
-
-@media (max-width: 950px) {
-  .nav-menu {
-    gap: 1px;
-  }
-  
+/* Com cinco pilares, o menu deixa de caber abaixo de ~1420px. */
+@media (max-width: 1680px) {
   .nav-link {
     font-size: 11.5px;
-    padding: 0 10px;
+    padding: 0 9px;
+    letter-spacing: 0.02em;
   }
-  
+
+  .nav-button {
+    padding: 8px 14px;
+    font-size: 11.5px;
+  }
+
   .logo-main {
     font-size: 20px;
   }
 }
 
-@media (max-width: 900px) {
-  .nav-menu { 
-    display: none; 
+@media (max-width: 1420px) {
+  .nav-menu {
+    display: none;
   }
-  
-  .mobile-menu-btn { 
-    display: block; 
+
+  .mobile-menu-btn {
+    display: block;
   }
-  
+
   .nav-container {
     padding: 0 15px;
   }
