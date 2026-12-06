@@ -2,6 +2,9 @@
   "name": "kindnesscare",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "20.x"
+  },
   "dependencies": {
     "@fontsource/dm-sans": "^5.3.0",
     "@fontsource/fraunces": "^5.3.0",
@@ -14,6 +17,7 @@
     "i18next": "^26.7.2",
     "i18next-browser-languagedetector": "^8.2.1",
     "lucide-react": "^0.548.0",
+    "nodemailer": "^10.6.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-helmet-async": "^3.0.0",

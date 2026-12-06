@@ -454,9 +454,61 @@
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
+.partner-item--protocolo .partner-image {
+  max-height: 156px;
+  max-width: min(420px, 100%);
+}
+
+/* SNQTB and IASFA files are mostly empty margin, so the frame crops to the mark. */
+.partner-item--snqtb,
+.partner-item--iasfa {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 auto;
+  padding: 0;
+}
+
+.partner-item--snqtb {
+  width: min(348px, 100%);
+  aspect-ratio: 348 / 54;
+}
+
+.partner-item--iasfa {
+  width: min(214px, 100%);
+  aspect-ratio: 214 / 90;
+}
+
+.partner-item--snqtb .partner-image,
+.partner-item--iasfa .partner-image {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  height: auto;
+  left: 50%;
+  top: 50%;
+}
+
+.partner-item--snqtb .partner-image {
+  width: 131.61%;
+  transform: translate(calc(-50% + 0.76%), calc(-50% + 4.23%));
+}
+
+.partner-item--iasfa .partner-image {
+  width: 100%;
+  transform: translate(-50%, calc(-50% + 4%));
+}
+
 .partner-item:hover .partner-image {
   transform: scale(1.04);
   opacity: 1;
+}
+
+.partner-item--snqtb:hover .partner-image {
+  transform: translate(calc(-50% + 0.76%), calc(-50% + 4.23%)) scale(1.04);
+}
+
+.partner-item--iasfa:hover .partner-image {
+  transform: translate(-50%, calc(-50% + 4%)) scale(1.04);
 }
 
 /* Contact band */
@@ -656,6 +708,20 @@
 
   .partner-image {
     max-height: 72px;
+  }
+
+  .partner-item--protocolo .partner-image {
+    max-height: 120px;
+  }
+
+  .partner-item--snqtb {
+    width: min(280px, 100%);
+    aspect-ratio: 280 / 44;
+  }
+
+  .partner-item--iasfa {
+    width: min(176px, 100%);
+    aspect-ratio: 176 / 74;
   }
 
   .pillars-puzzle {

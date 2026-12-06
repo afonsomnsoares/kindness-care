@@ -1,27 +1,33 @@
 /**
- * Serverless proxy for the contact + Pousadas forms.
- *
- * The Web3Forms access key lives here (server-side only) instead of in the
- * browser bundle. This function also does the validation and rate limiting
- * that cannot be trusted to client-side code.
+ * Both website forms (Contactos and Pousadas) post here.
+ * The function validates the request and sends the email through the
+ * Kindness & Care mailbox (Google Workspace), with no form service in between.
  */
-const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+const nodemailer = require('nodemailer');
 
 const MAX_BODY_BYTES = 16 * 1024;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT = 5;
 const hits = new Map();
 
-const ALLOWED_SUBJECTS = new Set([
-  'geral',
-  'cuidados',
-  'enfermagem',
-  'assistencia-medica',
-  'apoio-cuidador',
-  'pos-parto',
-  'pousadas',
-  'outro',
-]);
+const SUBJECT_LABELS = {
+  'apoio-domiciliario': 'Apoio Domiciliário',
+  enfermagem: 'Enfermagem e Reabilitação',
+  medicina: 'Assistência Médica',
+  cuidador: 'Apoio ao Cuidador',
+  'pos-parto': 'Apoio Pós-Parto',
+  pousadas: 'Pousadas de Portugal',
+  longevidade: 'Kindness Longevity',
+  academia: 'Kindness Academy',
+  comunidade: 'Kindness Community',
+  outro: 'Outro',
+  geral: 'Geral',
+  cuidados: 'Cuidados',
+  'assistencia-medica': 'Assistência Médica',
+  'apoio-cuidador': 'Apoio ao Cuidador',
+};
+
+const ALLOWED_SUBJECTS = new Set(Object.keys(SUBJECT_LABELS));
 
 function json(res, status, body) {
   res.statusCode = status;
@@ -32,7 +38,11 @@ function json(res, status, body) {
 
 function clean(value, maxLength = 2000) {
   if (typeof value !== 'string') return '';
-  return value.trim().slice(0, maxLength);
+  return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, maxLength);
+}
+
+function oneLine(value, maxLength = 200) {
+  return clean(value, maxLength).replace(/[\r\n]+/g, ' ');
 }
 
 function isEmail(value) {
@@ -72,7 +82,72 @@ async function verifyTurnstile(token, secret) {
   }
 }
 
-module.exports = async function handler(req, res) {
+function mailbox() {
+  const user = oneLine(process.env.SMTP_USER || 'geral@kindnesscare.pt', 200);
+  const pass = String(process.env.SMTP_PASS || '').replace(/\s+/g, '');
+  if (!user || !pass) return null;
+  const port = Number(process.env.SMTP_PORT || 465);
+  const secure = process.env.SMTP_SECURE
+    ? process.env.SMTP_SECURE === 'true'
+    : port === 465;
+  return {
+    user,
+    transporter: nodemailer.createTransport({
+      host: process.env.SMTP_HOST || 'smtp.gmail.com',
+      port,
+      secure,
+      auth: { user, pass },
+    }),
+  };
+}
+
+function buildMail(body) {
+  const name = oneLine(body.nome || body.name, 120);
+  const email = oneLine(body.email, 200);
+  const phone = oneLine(body.telefone || body.phone || body.contacto, 40);
+  const message = clean(body.mensagem || body.message || body.servico, 4000);
+  const subject = oneLine(body.assunto || body.subject, 80);
+  const isPousadas = body._type === 'pousadas';
+
+  const lines = isPousadas
+    ? [
+      `Nome: ${name}`,
+      `Email: ${email}`,
+      `Telefone: ${phone}`,
+      `País: ${oneLine(body.pais, 8) || '—'}`,
+      `Pousada: ${oneLine(body.pousada, 160) || '—'}`,
+      `Check-in: ${oneLine(body.check_in, 20) || '—'}`,
+      `Check-out: ${oneLine(body.check_out, 20) || '—'}`,
+      '',
+      'Serviço solicitado:',
+      message || '—',
+    ]
+    : [
+      `Nome: ${name}`,
+      `Email: ${email}`,
+      `Telefone: ${phone}`,
+      `Assunto: ${SUBJECT_LABELS[subject] || subject || '—'}`,
+      body.urgencia === 'hoje' ? 'Quando: precisa de apoio hoje' : 'Quando: pedido de informação',
+      '',
+      'Mensagem:',
+      message || '—',
+    ];
+
+  if (oneLine(body.lang, 5) === 'en') {
+    lines.push('', 'Idioma do site: inglês');
+  }
+
+  return {
+    replyTo: email,
+    subject: (isPousadas
+      ? `Pedido Pousadas de Portugal - ${name}`
+      : `Novo contacto do site - ${name}${subject ? ` (${SUBJECT_LABELS[subject] || subject})` : ''}`
+    ).slice(0, 200),
+    text: lines.join('\n'),
+  };
+}
+
+async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return json(res, 405, { success: false, message: 'Method not allowed' });
@@ -96,28 +171,31 @@ module.exports = async function handler(req, res) {
     return json(res, 429, { success: false, message: 'Too many requests' });
   }
 
-  // Honeypot: bots fill it; pretend success without sending anything.
   if (clean(body.website)) {
     return json(res, 200, { success: true });
   }
 
   const name = clean(body.nome || body.name, 120);
   const email = clean(body.email, 200);
-  const message = clean(body.mensagem || body.message, 4000);
+  const phone = clean(body.telefone || body.phone || body.contacto, 40);
+  const message = clean(body.mensagem || body.message || body.servico, 4000);
   const subject = clean(body.assunto || body.subject, 80);
   const isPousadas = body._type === 'pousadas';
 
-  if (!name || !isEmail(email) || (!message && !isPousadas)) {
+  if (!name || !isEmail(email) || !phone) {
     return json(res, 400, { success: false, message: 'Invalid form data' });
   }
-  if (subject && !ALLOWED_SUBJECTS.has(subject)) {
+  if (!isPousadas && !message) {
+    return json(res, 400, { success: false, message: 'Invalid form data' });
+  }
+  if (!isPousadas && !ALLOWED_SUBJECTS.has(subject)) {
     return json(res, 400, { success: false, message: 'Invalid subject' });
+  }
+  if (isPousadas && !clean(body.pousada, 160)) {
+    return json(res, 400, { success: false, message: 'Invalid form data' });
   }
   if (body.consent !== true) {
     return json(res, 400, { success: false, message: 'Consent required' });
-  }
-  if (isPousadas && !clean(body.telefone || body.phone, 40)) {
-    return json(res, 400, { success: false, message: 'Phone required' });
   }
 
   const turnstileOk = await verifyTurnstile(
@@ -128,39 +206,28 @@ module.exports = async function handler(req, res) {
     return json(res, 400, { success: false, message: 'Anti-spam verification failed' });
   }
 
-  const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
-  if (!accessKey) {
-    console.error('WEB3FORMS_ACCESS_KEY is not configured');
+  const mail = mailbox();
+  if (!mail) {
+    console.error('SMTP_PASS is not configured');
     return json(res, 500, { success: false, message: 'Mail service unavailable' });
   }
 
-  const finalSubject = isPousadas
-    ? `Pedido Pousadas de Portugal - ${name}`
-    : `Novo Contacto Website - ${name}${subject ? ` (${subject})` : ''}`;
+  const letter = buildMail(body);
 
   try {
-    const response = await fetch(WEB3FORMS_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        access_key: accessKey,
-        subject: finalSubject.slice(0, 200),
-        from_name: 'Kindness & Care',
-        replyto: email,
-        email,
-        botcheck: false,
-        lang: clean(body.lang, 5) === 'en' ? 'en' : 'pt',
-        nome: name,
-        assunto: subject,
-        mensagem: message,
-        telefone: clean(body.telefone || body.phone, 40),
-      }),
+    await mail.transporter.sendMail({
+      from: { name: 'Kindness & Care', address: mail.user },
+      to: process.env.MAIL_TO || 'geral@kindnesscare.pt',
+      replyTo: letter.replyTo,
+      subject: letter.subject,
+      text: letter.text,
     });
-    const result = await response.json();
-    if (!result.success) throw new Error(result.message || 'Web3Forms error');
     return json(res, 200, { success: true });
   } catch (error) {
     console.error('Form submission failed:', error.message);
     return json(res, 502, { success: false, message: 'Could not send message' });
   }
-};
+}
+
+module.exports = handler;
+module.exports.buildMail = buildMail;

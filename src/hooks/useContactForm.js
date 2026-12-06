@@ -8,9 +8,9 @@ const CONTACT_ENDPOINT = '/api/contact';
 /**
  * Shared form state + anti-spam for Contacts.js and PousadasForm.js.
  *
- * Submissions go to our own serverless function, which holds the Web3Forms
- * access key server-side and performs validation / rate limiting. The browser
- * never sees the mail service credentials.
+ * Submissions go to our own serverless function, which validates the request
+ * and sends the email through the Kindness & Care mailbox. The browser never
+ * sees the mailbox password.
  *
  * @param {object} params
  * @param {object} params.initialData

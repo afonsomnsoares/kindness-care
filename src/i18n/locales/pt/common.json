@@ -85,10 +85,11 @@
       "alt1": "Equipa de cuidados de saúde",
       "alt2": "Cuidados ao domicílio",
       "paragraphs": [
-        "A Kindness & Care presta serviços de apoio ao domicílio a pessoas com perda de funcionalidade e consequente dependência para o autocuidado, que necessitem de suporte profissional especializado. Integra profissionais de saúde envolvidos na sua formação e que trabalham em equipa sob a liderança de um gestor de caso. Atuam na capacitação do familiar cuidador para que este possa exercer o seu papel de forma saudável, sustentável e autónoma.",
+        "A Kindness & Care presta serviços de saúde, incluindo no contexto domiciliário, a pessoas com perda de funcionalidade e consequente dependência para o autocuidado, que necessitem de suporte profissional especializado. Integra profissionais de saúde envolvidos na sua formação e que trabalham em equipa sob a liderança de um gestor de caso. Atuam na capacitação do familiar cuidador para que este possa exercer o seu papel de forma saudável, sustentável e autónoma.",
         "Somos uma Spin-off da Universidade do Minho (UM), e o nosso objetivo é transferir o conhecimento gerado na universidade, colocando esse conhecimento ao serviço da comunidade.",
         "Com uma equipa de profissionais qualificados e experientes, a Kindness & Care presta apoio ao domicílio em Braga, Porto e Viana do Castelo. A linha telefónica está disponível 24 horas. As visitas são marcadas consigo.",
-        "Embora a Kindness & Care tenha nascido como um projeto centrado no apoio domiciliário, a estratégia da empresa passa pela procura constante de novos segmentos de mercado. Identificamos no turismo de saúde e bem-estar uma oportunidade de crescimento sustentável, que nos permite aproveitar o know-how, a experiência adquirida e a qualidade dos profissionais que dispomos ao serviço do cuidado e das necessidades dos turistas que procuram conforto, segurança e qualidade de vida durante as suas estadias.",
+        "Embora a Kindness & Care tenha nascido como um projeto centrado no apoio domiciliário, a estratégia da empresa passa pela procura constante de novos segmentos de mercado.",
+        "Exemplo disso: Identificamos no turismo de saúde e bem-estar uma oportunidade de crescimento sustentável, que nos permite aproveitar o know-how, a experiência adquirida e a qualidade dos profissionais que dispomos ao serviço do cuidado e das necessidades dos turistas que procuram conforto, segurança e qualidade de vida durante as suas estadias.",
         "Em outubro de 2025, a Kindness & Care estabeleceu uma parceria estratégica com as Pousadas de Portugal, marca ícone da hospitalidade nacional. Esta colaboração surge do reconhecimento mútuo de valores como a qualidade, o cuidado e a atenção genuína ao bem-estar de cada pessoa.",
         "Esta parceria abrange as Pousadas de Viana do Castelo, Porto, Santa Maria do Bouro."
       ]
@@ -660,7 +661,7 @@
       {
         "heading": "10A. Formulários de contacto",
         "paragraphs": [
-          "Os formulários do website (Contactos e Pousadas) são enviados através do Web3Forms para geral@kindnesscare.pt, para podermos responder ao seu pedido. O Web3Forms processa o envio em nosso nome, como prestador de entrega de formulários.",
+          "Os formulários do website (Contactos e Pousadas) são enviados pelo servidor do site, por email, para geral@kindnesscare.pt, para podermos responder ao seu pedido. O envio usa a caixa de correio da Kindness & Care.",
           "Os dados do formulário são tratados para responder ao seu pedido e só são conservados o tempo necessário a esse fim, salvo obrigação legal em contrário."
         ]
       },

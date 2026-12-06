@@ -2,13 +2,13 @@
 
 Website for **Kindness & Care** — home care, longevity, training and support during stays in Braga, Porto and Viana do Castelo. Portuguese and English. University of Minho spin-off.
 
-Stack: React (Create React App) + Web3Forms for contact emails.
+Stack: React (Create React App). Contact emails go out through the Kindness & Care mailbox.
 
 ---
 
 ## How contact works
 
-There are **two forms**, with different jobs. Both send email through Web3Forms (`POST https://api.web3forms.com/submit`).
+There are **two forms**, with different jobs. Both post to `/api/contact`, which sends the email through the Kindness & Care mailbox (`geral@kindnesscare.pt` on Google Workspace). No form service sits in between.
 
 ### 1. Contactos (`/contactos` · `/en/contacts`)
 
@@ -42,9 +42,9 @@ Anti-spam: honeypot + minimum time before submit. Privacy consent required.
 ## Local development
 
 ```bash
-cp .env.example .env   # then fill REACT_APP_WEB3FORMS_ACCESS_KEY
+cp .env.example .env   # then fill SMTP_PASS with a Google app password
 npm install
-npm start              # React on :3000 — forms work with Web3Forms from localhost
+npm start              # React on :3000 — /api/contact sends through the mailbox
 ```
 
 ### Useful scripts
@@ -64,7 +64,10 @@ Copy `.env.example` → `.env`. Never commit `.env`. On Vercel, set the same key
 
 | Variable | Required | Notes |
 |----------|----------|--------|
-| `REACT_APP_WEB3FORMS_ACCESS_KEY` | Yes | From [web3forms.com](https://web3forms.com) after verifying `geral@kindnesscare.pt`. Public by design. |
+| `SMTP_PASS` | Yes | Google app password for `geral@kindnesscare.pt`. Server-side only. |
+| `SMTP_USER` | No | Defaults to `geral@kindnesscare.pt`. |
+| `SMTP_HOST` | No | Defaults to `smtp.gmail.com`. |
+| `MAIL_TO` | No | Defaults to `geral@kindnesscare.pt`. |
 | `CORS_ORIGIN` | No (forms) | e.g. `https://www.kindnesscare.pt` |
 | `REACT_APP_GA_MEASUREMENT_ID` | No | Google Analytics 4 |
 
@@ -73,7 +76,7 @@ Copy `.env.example` → `.env`. Never commit `.env`. On Vercel, set the same key
 ## Deploy (Vercel)
 
 1. Import the repo in Vercel (uses `vercel.json`: build → `build/`).
-2. Set `REACT_APP_WEB3FORMS_ACCESS_KEY` (and GA if used).
+2. Set `SMTP_PASS` (and GA if used).
 3. Redeploy so Create React App bakes the key into the build.
 
 Validate after deploy: `/`, `/contactos`, `/en`, `/pousadas-portugal`, `/og-image.jpg`.
@@ -92,4 +95,4 @@ scripts/            prerender-seo, convert-images
 public/             Static assets copied into build
 ```
 
-Forms: `useContactForm` → Web3Forms → inbox verified when creating the access key.
+Forms: `useContactForm` → `/api/contact` → mailbox `geral@kindnesscare.pt`.

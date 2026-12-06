@@ -194,7 +194,7 @@ function Home() {
           </div>
           <div className="partners-grid">
             {parceiros.map((parceiro) => (
-              <div key={parceiro.id} className="partner-item">
+              <div key={parceiro.id} className={`partner-item partner-item--${parceiro.id}`}>
                 <img
                   loading="lazy"
                   src={parceiro.imagem}
