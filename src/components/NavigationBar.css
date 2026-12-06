@@ -290,23 +290,32 @@
   padding: 8px;
   flex-shrink: 0;
   margin-left: 10px;
+  appearance: none;
+  touch-action: manipulation;
 }
 
 .mobile-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
   background: rgba(0, 0, 0, 0.6);
-  z-index: 999;
+  /* Acima do WhatsApp (10000) e do aviso de cookies (9999). */
+  z-index: 10050;
+  cursor: pointer;
 }
 
 .mobile-menu {
   position: fixed;
   top: 0; right: 0; bottom: 0;
-  width: 300px;
+  width: min(300px, 92vw);
   background: #fff;
   overflow-y: auto;
+  overscroll-behavior: contain;
   box-shadow: -4px 0 20px rgba(0,0,0,0.15);
   animation: slideIn 0.3s ease;
+  cursor: default;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  -webkit-overflow-scrolling: touch;
 }
 
 @keyframes slideIn {
@@ -320,6 +329,23 @@
   gap: 12px;
   padding: 20px;
   background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); /* Fundo azul */
+}
+
+.mobile-menu-close {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  appearance: none;
+  flex-shrink: 0;
+  touch-action: manipulation;
 }
 
 .mobile-logo-image {
@@ -346,11 +372,15 @@
   border: none;
   color: var(--color-primary);
   padding: 16px 24px;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   text-align: left;
   transition: all 0.3s ease;
   text-decoration: none;
+  cursor: pointer;
+  appearance: none;
+  touch-action: manipulation;
 }
 
 /* Estado ativo para mobile */
@@ -364,6 +394,7 @@
   background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
   color: white !important;
   border-radius: 25px;
+  width: calc(100% - 40px);
   margin: 12px 20px;
   text-align: center;
   justify-content: center;
@@ -467,7 +498,7 @@
 
 @media (max-width: 480px) {
   .mobile-menu {
-    width: 280px;
+    width: min(300px, 92vw);
   }
   
   .nav-container {
@@ -486,6 +517,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  appearance: none;
+  touch-action: manipulation;
 }
 .lang-code {
   font-size: 0.75rem;

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import './NavigationBar.css';
@@ -100,7 +101,9 @@ function NavigationBar() {
       }
     };
     const onPointer = (event) => {
-      if (!(event.target instanceof Element) || !event.target.closest('.nav-item')) {
+      // O painel móvel não está dentro de .nav-item. Fechar no mousedown
+      // desmonta o link antes do click, e o toque deixa de navegar.
+      if (!(event.target instanceof Element) || !event.target.closest('.nav-item, .mobile-menu, .mobile-menu-btn')) {
         setActiveDropdown(null);
         setHoveredDropdown(null);
       }
@@ -125,6 +128,8 @@ function NavigationBar() {
         : [];
 
     const previouslyFocused = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     getFocusables()[0]?.focus();
 
     const handleKeyDown = (e) => {
@@ -153,6 +158,7 @@ function NavigationBar() {
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
       if (previouslyFocused instanceof HTMLElement) {
         previouslyFocused.focus();
       }
@@ -268,7 +274,7 @@ function NavigationBar() {
         </button>
       </div>
 
-      {mobileMenuOpen && (
+      {mobileMenuOpen && createPortal(
         <div className="mobile-overlay" onClick={closeAllMenus}>
           <div
             ref={mobileMenuRef}
@@ -282,6 +288,14 @@ function NavigationBar() {
             <div className="mobile-logo">
               <img src={logo} alt="" width="48" height="48" className="mobile-logo-image" />
               <span className="mobile-logo-text">Kindness & Care</span>
+              <button
+                type="button"
+                className="mobile-menu-close"
+                onClick={closeAllMenus}
+                aria-label={t('nav.closeMenu')}
+              >
+                <FaTimes />
+              </button>
             </div>
 
             {menuItems.map((item) => (
@@ -325,7 +339,8 @@ function NavigationBar() {
               <Link to={contactItem.path} onClick={closeAllMenus} className="mobile-nav-link mobile-button">{contactItem.label}</Link>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </nav>
   );
